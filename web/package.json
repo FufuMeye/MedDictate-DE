@@ -1,0 +1,33 @@
+{
+  "name": "meddictate-de-web",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "postinstall": "node scripts/copy-wasm.mjs",
+    "dev": "vite",
+    "build": "node scripts/copy-wasm.mjs && tsc --noEmit && vite build",
+    "build:cloudflare": "node scripts/copy-wasm.mjs && node scripts/build-cloudflare.mjs",
+    "deploy:cloudflare": "npm run build:cloudflare && npx wrangler pages deploy dist-cf --project-name meddictate-de --branch main",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "@huggingface/transformers": "^4.3.2",
+    "lucide-react": "^0.511.0",
+    "onnxruntime-web": "^1.31.1",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "@vitejs/plugin-react": "^4.5.0",
+    "jsdom": "^26.1.0",
+    "typescript": "^5.8.3",
+    "vite": "^6.3.5",
+    "vitest": "^3.1.4"
+  }
+}

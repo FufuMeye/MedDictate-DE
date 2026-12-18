@@ -1,0 +1,158 @@
+[
+  {
+    "stage": "1. Roh",
+    "multimed": {
+      "n": 60,
+      "wer_pct": 44.7,
+      "cer_pct": 42.5,
+      "med_term_recall_pct": 52.3,
+      "negation_preservation_pct": 71.4,
+      "negation_total": 28,
+      "lasa_swaps": 0,
+      "lasa_checked": 4,
+      "rtf": 0.047
+    },
+    "fleurs": {
+      "n": 37,
+      "wer_pct": 5.5,
+      "cer_pct": 1.4,
+      "med_term_recall_pct": null,
+      "negation_preservation_pct": 100.0,
+      "negation_total": 4,
+      "lasa_swaps": 0,
+      "lasa_checked": 0,
+      "rtf": 0.048
+    },
+    "gold": {
+      "n": 42,
+      "wer_pct": 58.8,
+      "cer_pct": 37.8,
+      "med_term_recall_pct": 34.4,
+      "dosage_accuracy_pct": 16.7,
+      "negation_preservation_pct": 89.7,
+      "negation_total": 29,
+      "lasa_swaps": 0,
+      "lasa_swap_details": [],
+      "lasa_checked": 52,
+      "silence_halluc_pct": 0.0,
+      "rtf": 0.048
+    }
+  },
+  {
+    "stage": "2. Nur Pre",
+    "multimed": {
+      "n": 60,
+      "wer_pct": 43.9,
+      "cer_pct": 42.0,
+      "med_term_recall_pct": 53.3,
+      "negation_preservation_pct": 67.9,
+      "negation_total": 28,
+      "lasa_swaps": 0,
+      "lasa_checked": 4,
+      "rtf": 0.046
+    },
+    "fleurs": {
+      "n": 37,
+      "wer_pct": 6.1,
+      "cer_pct": 2.3,
+      "med_term_recall_pct": null,
+      "negation_preservation_pct": 100.0,
+      "negation_total": 4,
+      "lasa_swaps": 0,
+      "lasa_checked": 0,
+      "rtf": 0.044
+    },
+    "gold": {
+      "n": 42,
+      "wer_pct": 57.1,
+      "cer_pct": 37.5,
+      "med_term_recall_pct": 35.2,
+      "dosage_accuracy_pct": 16.7,
+      "negation_preservation_pct": 89.7,
+      "negation_total": 29,
+      "lasa_swaps": 0,
+      "lasa_swap_details": [],
+      "lasa_checked": 52,
+      "silence_halluc_pct": 0.0,
+      "rtf": 0.044
+    }
+  },
+  {
+    "stage": "3. Nur Post",
+    "multimed": {
+      "n": 60,
+      "wer_pct": 44.7,
+      "cer_pct": 42.5,
+      "med_term_recall_pct": 52.3,
+      "negation_preservation_pct": 71.4,
+      "negation_total": 28,
+      "lasa_swaps": 0,
+      "lasa_checked": 4,
+      "rtf": 0.047
+    },
+    "fleurs": {
+      "n": 37,
+      "wer_pct": 5.7,
+      "cer_pct": 1.6,
+      "med_term_recall_pct": null,
+      "negation_preservation_pct": 100.0,
+      "negation_total": 4,
+      "lasa_swaps": 0,
+      "lasa_checked": 0,
+      "rtf": 0.048
+    },
+    "gold": {
+      "n": 42,
+      "wer_pct": 46.3,
+      "cer_pct": 27.0,
+      "med_term_recall_pct": 47.5,
+      "dosage_accuracy_pct": 45.5,
+      "negation_preservation_pct": 89.7,
+      "negation_total": 29,
+      "lasa_swaps": 0,
+      "lasa_swap_details": [],
+      "lasa_checked": 52,
+      "silence_halluc_pct": 0.0,
+      "rtf": 0.048
+    }
+  },
+  {
+    "stage": "4. Pre+Post",
+    "multimed": {
+      "n": 60,
+      "wer_pct": 43.9,
+      "cer_pct": 42.0,
+      "med_term_recall_pct": 53.3,
+      "negation_preservation_pct": 67.9,
+      "negation_total": 28,
+      "lasa_swaps": 0,
+      "lasa_checked": 4,
+      "rtf": 0.046
+    },
+    "fleurs": {
+      "n": 37,
+      "wer_pct": 6.1,
+      "cer_pct": 2.3,
+      "med_term_recall_pct": null,
+      "negation_preservation_pct": 100.0,
+      "negation_total": 4,
+      "lasa_swaps": 0,
+      "lasa_checked": 0,
+      "rtf": 0.044
+    },
+    "gold": {
+      "n": 42,
+      "wer_pct": 44.9,
+      "cer_pct": 27.2,
+      "med_term_recall_pct": 49.2,
+      "dosage_accuracy_pct": 45.5,
+      "negation_preservation_pct": 89.7,
+      "negation_total": 29,
+      "lasa_swaps": 0,
+      "lasa_swap_details": [],
+      "lasa_checked": 52,
+      "silence_halluc_pct": 0.0,
+      "rtf": 0.044
+    }
+  }
+]

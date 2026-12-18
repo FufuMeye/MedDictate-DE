@@ -1,0 +1,40 @@
+{
+  "description": "Automatisierte Testfälle für Diktierbefehle und Komposita-Schutz im medizinischen Post-Processor.",
+  "cases": [
+    {
+      "name": "Basis-Satzzeichen",
+      "input": "Patient ist wach Komma orientiert und kooperativ Punkt",
+      "expected": "Patient ist wach, orientiert und kooperativ."
+    },
+    {
+      "name": "Komposita-Schutz für Punkt",
+      "input": "Kein Schmerzpunkt tastbar und der Zeitpunkt der Aufnahme war unklar Punkt",
+      "expected": "Kein Schmerzpunkt tastbar und der Zeitpunkt der Aufnahme war unklar."
+    },
+    {
+      "name": "Anhaltspunkt und Mittelpunkt bleiben erhalten",
+      "input": "Kein Anhaltspunkt für eine Fraktur im Mittelpunkt der Diaphyse Punkt",
+      "expected": "Kein Anhaltspunkt für eine Fraktur im Mittelpunkt der Diaphyse."
+    },
+    {
+      "name": "Neuer Absatz und Großschreibung",
+      "input": "Befund unauffällig Punkt Neuer Absatz procederes werden besprochen Punkt",
+      "expected": "Befund unauffällig.\n\nProcederes werden besprochen."
+    },
+    {
+      "name": "Arztbrief-Überschrift",
+      "input": "Überschrift Anamnese Patient klagt über Dyspnoe Punkt Überschrift Procedere Kontrolle in drei Monaten Punkt",
+      "expected": "Anamnese:\nPatient klagt über Dyspnoe.\n\nProcedere:\nKontrolle in drei Monaten."
+    },
+    {
+      "name": "Klammer auf und Klammer zu",
+      "input": "Blutdruck erhöht Klammer auf siehe Langzeitmessung Klammer zu Punkt",
+      "expected": "Blutdruck erhöht (siehe Langzeitmessung)."
+    },
+    {
+      "name": "Doppelpunkt und Fragezeichen",
+      "input": "Diagnose Doppelpunkt Verdacht auf Pneumonie Fragezeichen",
+      "expected": "Diagnose: Verdacht auf Pneumonie?"
+    }
+  ]
+}

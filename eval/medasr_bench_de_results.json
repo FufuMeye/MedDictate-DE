@@ -1,0 +1,308 @@
+[
+  {
+    "model": "NEU: Med-Parakeet 627M DE (Colab, 707 MB, Beam-4 + 679-Trie + ITN)",
+    "multimed_de_all": {
+      "n": 60,
+      "wer_pct": 7.5,
+      "cer_pct": 4.6,
+      "med_term_recall_pct": 92.5,
+      "negation_preservation_pct": 92.9,
+      "negation_total": 28,
+      "lasa_swaps": 0,
+      "lasa_checked": 4,
+      "rtf": 0.063
+    },
+    "multimed_de_high_med": {
+      "n": 40,
+      "wer_pct": 7.1,
+      "cer_pct": 4.9,
+      "med_term_recall_pct": 92.2,
+      "negation_preservation_pct": 87.5,
+      "negation_total": 16,
+      "lasa_swaps": 0,
+      "lasa_checked": 4,
+      "rtf": 0.063
+    },
+    "fleurs_de_test": {
+      "n": 37,
+      "wer_pct": 7.1,
+      "cer_pct": 2.1,
+      "med_term_recall_pct": null,
+      "negation_preservation_pct": 100.0,
+      "negation_total": 4,
+      "lasa_swaps": 0,
+      "lasa_checked": 0,
+      "rtf": 0.051
+    },
+    "physician_set_label": "MedASR-Bench-DE Gold-Set (42/60 Clips)",
+    "physician_set": {
+      "n": 42,
+      "wer_pct": 20.2,
+      "cer_pct": 9.4,
+      "med_term_recall_pct": 68.0,
+      "dosage_accuracy_pct": 86.4,
+      "negation_preservation_pct": 96.6,
+      "negation_total": 29,
+      "lasa_swaps": 0,
+      "lasa_swap_details": [],
+      "lasa_checked": 52,
+      "silence_halluc_pct": 0.0,
+      "rtf": 0.058
+    }
+  },
+  {
+    "model": "NEU: Med-Parakeet 627M DE (Colab, 707 MB, Greedy + ITN)",
+    "multimed_de_all": {
+      "n": 60,
+      "wer_pct": 7.2,
+      "cer_pct": 4.3,
+      "med_term_recall_pct": 93.5,
+      "negation_preservation_pct": 100.0,
+      "negation_total": 28,
+      "lasa_swaps": 0,
+      "lasa_checked": 4,
+      "rtf": 0.048
+    },
+    "multimed_de_high_med": {
+      "n": 40,
+      "wer_pct": 7.0,
+      "cer_pct": 4.6,
+      "med_term_recall_pct": 93.1,
+      "negation_preservation_pct": 100.0,
+      "negation_total": 16,
+      "lasa_swaps": 0,
+      "lasa_checked": 4,
+      "rtf": 0.048
+    },
+    "fleurs_de_test": {
+      "n": 37,
+      "wer_pct": 6.6,
+      "cer_pct": 2.0,
+      "med_term_recall_pct": null,
+      "negation_preservation_pct": 100.0,
+      "negation_total": 4,
+      "lasa_swaps": 0,
+      "lasa_checked": 0,
+      "rtf": 0.039
+    },
+    "physician_set_label": "MedASR-Bench-DE Gold-Set (42/60 Clips)",
+    "physician_set": {
+      "n": 42,
+      "wer_pct": 21.9,
+      "cer_pct": 9.9,
+      "med_term_recall_pct": 66.4,
+      "dosage_accuracy_pct": 84.8,
+      "negation_preservation_pct": 96.6,
+      "negation_total": 29,
+      "lasa_swaps": 0,
+      "lasa_swap_details": [],
+      "lasa_checked": 52,
+      "silence_halluc_pct": 0.0,
+      "rtf": 0.045
+    }
+  },
+  {
+    "model": "ALT: Mediform Parakeet Medical DE (933 MB, Greedy + ITN)",
+    "multimed_de_all": {
+      "n": 60,
+      "wer_pct": 44.7,
+      "cer_pct": 42.5,
+      "med_term_recall_pct": 52.3,
+      "negation_preservation_pct": 71.4,
+      "negation_total": 28,
+      "lasa_swaps": 0,
+      "lasa_checked": 4,
+      "rtf": 0.046
+    },
+    "multimed_de_high_med": {
+      "n": 40,
+      "wer_pct": 48.9,
+      "cer_pct": 47.4,
+      "med_term_recall_pct": 51.0,
+      "negation_preservation_pct": 68.8,
+      "negation_total": 16,
+      "lasa_swaps": 0,
+      "lasa_checked": 4,
+      "rtf": 0.046
+    },
+    "fleurs_de_test": {
+      "n": 37,
+      "wer_pct": 5.7,
+      "cer_pct": 1.6,
+      "med_term_recall_pct": null,
+      "negation_preservation_pct": 100.0,
+      "negation_total": 4,
+      "lasa_swaps": 0,
+      "lasa_checked": 0,
+      "rtf": 0.037
+    },
+    "physician_set_label": "MedASR-Bench-DE Gold-Set (42/60 Clips)",
+    "physician_set": {
+      "n": 42,
+      "wer_pct": 45.8,
+      "cer_pct": 26.9,
+      "med_term_recall_pct": 50.0,
+      "dosage_accuracy_pct": 45.5,
+      "negation_preservation_pct": 89.7,
+      "negation_total": 29,
+      "lasa_swaps": 0,
+      "lasa_swap_details": [],
+      "lasa_checked": 52,
+      "silence_halluc_pct": 0.0,
+      "rtf": 0.041
+    }
+  },
+  {
+    "model": "NEU: Med-FastConformer 115M v2 (Colab, 149 MB, Beam-4 + 679-Trie + ITN)",
+    "multimed_de_all": {
+      "n": 60,
+      "wer_pct": 13.6,
+      "cer_pct": 8.9,
+      "med_term_recall_pct": 84.1,
+      "negation_preservation_pct": 89.3,
+      "negation_total": 28,
+      "lasa_swaps": 0,
+      "lasa_checked": 4,
+      "rtf": 0.033
+    },
+    "multimed_de_high_med": {
+      "n": 40,
+      "wer_pct": 12.6,
+      "cer_pct": 8.5,
+      "med_term_recall_pct": 83.3,
+      "negation_preservation_pct": 87.5,
+      "negation_total": 16,
+      "lasa_swaps": 0,
+      "lasa_checked": 4,
+      "rtf": 0.034
+    },
+    "fleurs_de_test": {
+      "n": 37,
+      "wer_pct": 9.8,
+      "cer_pct": 7.2,
+      "med_term_recall_pct": null,
+      "negation_preservation_pct": 100.0,
+      "negation_total": 4,
+      "lasa_swaps": 0,
+      "lasa_checked": 0,
+      "rtf": 0.026
+    },
+    "physician_set_label": "MedASR-Bench-DE Gold-Set (42/60 Clips)",
+    "physician_set": {
+      "n": 42,
+      "wer_pct": 64.1,
+      "cer_pct": 45.8,
+      "med_term_recall_pct": 38.5,
+      "dosage_accuracy_pct": 33.3,
+      "negation_preservation_pct": 100.0,
+      "negation_total": 29,
+      "lasa_swaps": 0,
+      "lasa_swap_details": [],
+      "lasa_checked": 52,
+      "silence_halluc_pct": 0.0,
+      "rtf": 0.036
+    }
+  },
+  {
+    "model": "NEU: Med-FastConformer 115M v2 (Colab, 149 MB, Greedy + ITN)",
+    "multimed_de_all": {
+      "n": 60,
+      "wer_pct": 13.9,
+      "cer_pct": 9.0,
+      "med_term_recall_pct": 82.2,
+      "negation_preservation_pct": 89.3,
+      "negation_total": 28,
+      "lasa_swaps": 0,
+      "lasa_checked": 4,
+      "rtf": 0.017
+    },
+    "multimed_de_high_med": {
+      "n": 40,
+      "wer_pct": 13.3,
+      "cer_pct": 8.9,
+      "med_term_recall_pct": 81.4,
+      "negation_preservation_pct": 87.5,
+      "negation_total": 16,
+      "lasa_swaps": 0,
+      "lasa_checked": 4,
+      "rtf": 0.017
+    },
+    "fleurs_de_test": {
+      "n": 37,
+      "wer_pct": 10.5,
+      "cer_pct": 7.5,
+      "med_term_recall_pct": null,
+      "negation_preservation_pct": 100.0,
+      "negation_total": 4,
+      "lasa_swaps": 0,
+      "lasa_checked": 0,
+      "rtf": 0.016
+    },
+    "physician_set_label": "MedASR-Bench-DE Gold-Set (42/60 Clips)",
+    "physician_set": {
+      "n": 42,
+      "wer_pct": 65.0,
+      "cer_pct": 44.7,
+      "med_term_recall_pct": 36.1,
+      "dosage_accuracy_pct": 33.3,
+      "negation_preservation_pct": 100.0,
+      "negation_total": 29,
+      "lasa_swaps": 0,
+      "lasa_swap_details": [],
+      "lasa_checked": 52,
+      "silence_halluc_pct": 0.0,
+      "rtf": 0.016
+    }
+  },
+  {
+    "model": "ALT: FastConformer 115M Baseline (136 MB, Beam-4 + 679-Trie + ITN)",
+    "multimed_de_all": {
+      "n": 60,
+      "wer_pct": 13.7,
+      "cer_pct": 9.0,
+      "med_term_recall_pct": 85.0,
+      "negation_preservation_pct": 92.9,
+      "negation_total": 28,
+      "lasa_swaps": 0,
+      "lasa_checked": 4,
+      "rtf": 0.028
+    },
+    "multimed_de_high_med": {
+      "n": 40,
+      "wer_pct": 13.0,
+      "cer_pct": 8.8,
+      "med_term_recall_pct": 84.3,
+      "negation_preservation_pct": 87.5,
+      "negation_total": 16,
+      "lasa_swaps": 0,
+      "lasa_checked": 4,
+      "rtf": 0.028
+    },
+    "fleurs_de_test": {
+      "n": 37,
+      "wer_pct": 11.0,
+      "cer_pct": 7.2,
+      "med_term_recall_pct": null,
+      "negation_preservation_pct": 100.0,
+      "negation_total": 4,
+      "lasa_swaps": 0,
+      "lasa_checked": 0,
+      "rtf": 0.026
+    },
+    "physician_set_label": "MedASR-Bench-DE Gold-Set (42/60 Clips)",
+    "physician_set": {
+      "n": 42,
+      "wer_pct": 63.0,
+      "cer_pct": 41.0,
+      "med_term_recall_pct": 38.5,
+      "dosage_accuracy_pct": 39.4,
+      "negation_preservation_pct": 100.0,
+      "negation_total": 29,
+      "lasa_swaps": 0,
+      "lasa_swap_details": [],
+      "lasa_checked": 52,
+      "silence_halluc_pct": 0.0,
+      "rtf": 0.034
+    }
+  }
+]

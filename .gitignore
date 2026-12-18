@@ -1,0 +1,40 @@
+# Dependencies & Build Outputs
+node_modules/
+web/node_modules/
+web/dist/
+web/dist-cf/
+web/.vite/
+
+# Python / ML
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+ml/outputs/
+ml/checkpoints/
+ml/data/
+
+# Large model weights, WASM binaries & audio recordings (models hosted on Hugging Face)
+web/public/models/
+web/public/wasm/
+eval/recordings/*
+!eval/recordings/.gitkeep
+*.onnx
+*.onnx_data
+*.nemo
+*.safetensors
+*.parquet
+*.wav
+*.flac
+*.mp3
+*.m4a
+*.zip
+*.pdf
+
+# OS & Editor & Secrets
+.DS_Store
+Thumbs.db
+*.log
+.env
+.env.local

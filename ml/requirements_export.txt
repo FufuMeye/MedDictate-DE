@@ -1,0 +1,12 @@
+# Phase 1: Minimal requirements to export & quantize existing models to ONNX INT8 (no training)
+transformers>=4.48.0
+optimum[onnxruntime]>=1.24.0
+onnx>=1.17.0
+onnxruntime>=1.20.0
+onnxslim>=0.1.48
+huggingface_hub>=0.28.0
+soundfile>=0.13.0
+numpy>=1.26.0
+jiwer>=3.1.0
+# For Mediform/parakeet-medical-de (.nemo -> ONNX INT8) in Colab:
+# pip install "nemo_toolkit[asr]" onnx-asr

@@ -1,0 +1,322 @@
+{
+  "version": "1.0.0",
+  "language": "de-DE",
+  "description": "35 kuratierte deutsche klinische Referenz-Prompts für das Real-Doctor-Eval-Set (Phase 0). Strikter Hold-Out-Standard – niemals fürs Training verwenden!",
+  "prompts": [
+    {
+      "id": "short-01",
+      "category": "short",
+      "specialty": "Kardiologie",
+      "targetDurationSec": "3-5",
+      "text": "Blutdruck 135 zu 85 mmHg, Herzfrequenz 72 pro Minute.",
+      "medTerms": ["Blutdruck", "mmHg", "Herzfrequenz"],
+      "dosages": ["135/85", "72"]
+    },
+    {
+      "id": "short-02",
+      "category": "short",
+      "specialty": "Innere Medizin",
+      "targetDurationSec": "3-5",
+      "text": "Kein Hinweis auf eine akute Lungenarterienembolie.",
+      "medTerms": ["Lungenarterienembolie"],
+      "dosages": []
+    },
+    {
+      "id": "short-03",
+      "category": "short",
+      "specialty": "Medikation",
+      "targetDurationSec": "3-5",
+      "text": "Metoprolol 47,5 mg 1-0-1 sowie Ramipril 5 mg 1-0-0.",
+      "medTerms": ["Metoprolol", "Ramipril"],
+      "dosages": ["47,5 mg", "1-0-1", "5 mg", "1-0-0"]
+    },
+    {
+      "id": "short-04",
+      "category": "short",
+      "specialty": "Radiologie",
+      "targetDurationSec": "3-5",
+      "text": "Röntgenthorax ohne pneumonische Infiltrate oder Pleuraerguss.",
+      "medTerms": ["Röntgenthorax", "pneumonische", "Infiltrate", "Pleuraerguss"],
+      "dosages": []
+    },
+    {
+      "id": "short-05",
+      "category": "short",
+      "specialty": "Neurologie",
+      "targetDurationSec": "3-5",
+      "text": "Kranielle Computertomografie ohne Nachweis einer intrakraniellen Blutung.",
+      "medTerms": ["Kranielle", "Computertomografie", "intrakraniellen", "Blutung"],
+      "dosages": []
+    },
+    {
+      "id": "short-06",
+      "category": "short",
+      "specialty": "Gastroenterologie",
+      "targetDurationSec": "3-5",
+      "text": "Sonografie des Abdomens mit Nachweis einer Cholezystolithiasis.",
+      "medTerms": ["Sonografie", "Abdomens", "Cholezystolithiasis"],
+      "dosages": []
+    },
+    {
+      "id": "short-07",
+      "category": "short",
+      "specialty": "Medikation",
+      "targetDurationSec": "3-5",
+      "text": "Pantoprazol 40 mg 1-0-0 nüchtern vor dem Frühstück.",
+      "medTerms": ["Pantoprazol"],
+      "dosages": ["40 mg", "1-0-0"]
+    },
+    {
+      "id": "short-08",
+      "category": "short",
+      "specialty": "Labor",
+      "targetDurationSec": "3-5",
+      "text": "Hochsensitives Troponin T 18 ng/l, Kreatinin 1,1 mg/dl.",
+      "medTerms": ["Troponin", "Kreatinin"],
+      "dosages": ["18", "1,1"]
+    },
+    {
+      "id": "short-09",
+      "category": "short",
+      "specialty": "Chirurgie",
+      "targetDurationSec": "3-5",
+      "text": "Reizlose Wundverhältnisse ohne Druckschmerz oder Rötung.",
+      "medTerms": ["Wundverhältnisse", "Druckschmerz"],
+      "dosages": []
+    },
+    {
+      "id": "short-10",
+      "category": "short",
+      "specialty": "Endokrinologie",
+      "targetDurationSec": "3-5",
+      "text": "L-Thyroxin 75 µg 1-0-0 bei bekannter Hypothyreose.",
+      "medTerms": ["L-Thyroxin", "Hypothyreose"],
+      "dosages": ["75 µg", "1-0-0"]
+    },
+    {
+      "id": "long-01",
+      "category": "long",
+      "specialty": "Kardiologie",
+      "targetDurationSec": "12-18",
+      "text": "Anamnese: Der 68-jährige Patient stellt sich notfallmäßig wegen seit gestern Abend bestehender Belastungsdyspnoe und retrosternalem Druckgefühl vor. An Vorerkrankungen bestehen eine arterielle Hypertonie, ein persistierendes Vorhofflimmern sowie ein Diabetes mellitus Typ 2.",
+      "medTerms": ["Anamnese", "Belastungsdyspnoe", "retrosternalem", "arterielle", "Hypertonie", "Vorhofflimmern", "Diabetes", "mellitus"],
+      "dosages": ["68", "2"]
+    },
+    {
+      "id": "long-02",
+      "category": "long",
+      "specialty": "Kardiologie",
+      "targetDurationSec": "12-18",
+      "text": "Echokardiografie: Normal großer linker Ventrikel mit leichtgradig reduzierter systolischer Pumpfunktion, Ejektionsfraktion circa 48 Prozent. Geringgradige Mitralklappeninsuffizienz, kein Perikarderguss, keine intrakardialen Thromben.",
+      "medTerms": ["Echokardiografie", "Ventrikel", "systolischer", "Pumpfunktion", "Ejektionsfraktion", "Mitralklappeninsuffizienz", "Perikarderguss", "intrakardialen", "Thromben"],
+      "dosages": ["48 %"]
+    },
+    {
+      "id": "long-03",
+      "category": "long",
+      "specialty": "Medikation",
+      "targetDurationSec": "12-18",
+      "text": "Entlassungsmedikation: Apixaban 5 mg 1-0-1, Torasemid 10 mg 1-0-0, Bisoprolol 2,5 mg 1-0-1, Candesartan 16 mg 1-0-0 und Atorvastatin 40 mg 0-0-1. Wir bitten um regelmäßige Kontrolle der Retentionsparameter und Elektrolyte.",
+      "medTerms": ["Entlassungsmedikation", "Apixaban", "Torasemid", "Bisoprolol", "Candesartan", "Atorvastatin", "Retentionsparameter", "Elektrolyte"],
+      "dosages": ["5 mg", "1-0-1", "10 mg", "1-0-0", "2,5 mg", "16 mg", "40 mg", "0-0-1"]
+    },
+    {
+      "id": "long-04",
+      "category": "long",
+      "specialty": "Neurologie",
+      "targetDurationSec": "12-18",
+      "text": "Neurologischer Untersuchungsbefund: Patient wach, allseits orientiert, keine Aphasie oder Dysarthrie. Pupillen isokor und prompt lichtreagibel, kein Nystagmus, keine faziale Asymmetrie. Im Armhalteversuch kein Absinken, Muskeleigenreflexe seitengleich mittellebhaft auslösbar.",
+      "medTerms": ["Neurologischer", "Untersuchungsbefund", "Aphasie", "Dysarthrie", "Pupillen", "isokor", "lichtreagibel", "Nystagmus", "faziale", "Armhalteversuch", "Muskeleigenreflexe"],
+      "dosages": []
+    },
+    {
+      "id": "long-05",
+      "category": "long",
+      "specialty": "Notaufnahme",
+      "targetDurationSec": "12-18",
+      "text": "Aufnahmebefund: Patient in reduziertem Allgemeinzustand und normalem Ernährungszustand. Temperatur 38,6 °C, Blutdruck 110/70 mmHg, Herzfrequenz 104/min, Sauerstoffsättigung 94 % unter Raumluft. Auskultatorisch feinblasige Rasselgeräusche über dem rechten Unterfeld.",
+      "medTerms": ["Aufnahmebefund", "Allgemeinzustand", "Ernährungszustand", "Sauerstoffsättigung", "Raumluft", "Auskultatorisch", "Rasselgeräusche", "Unterfeld"],
+      "dosages": ["38,6 °C", "110/70", "104", "94 %"]
+    },
+    {
+      "id": "long-06",
+      "category": "long",
+      "specialty": "Infektiologie",
+      "targetDurationSec": "12-18",
+      "text": "Bei ambulant erworbener Pneumonie leiteten wir nach Abnahme von zwei Paar Blutkulturen eine kalkulierte intravenöse Antibiotikatherapie mit Ampicillin-Sulbactam 3 g alle acht Stunden sowie Azithromycin 500 mg einmal täglich ein.",
+      "medTerms": ["Pneumonie", "Blutkulturen", "intravenöse", "Antibiotikatherapie", "Ampicillin", "Sulbactam", "Azithromycin"],
+      "dosages": ["3 g", "500 mg"]
+    },
+    {
+      "id": "long-07",
+      "category": "long",
+      "specialty": "Gastroenterologie",
+      "targetDurationSec": "12-18",
+      "text": "Ösophagogastroduodenoskopie: Unauffällige Ösophagusschleimhaut ohne Hinweis auf eine Refluxösophagitis. Im Antrum zeigt sich eine geringgradige erythematöse Gastritis, Probenentnahme zum Ausschluss einer Helicobacter-pylori-Infektion erfolgt.",
+      "medTerms": ["Ösophagogastroduodenoskopie", "Ösophagusschleimhaut", "Refluxösophagitis", "Antrum", "erythematöse", "Gastritis", "Helicobacter", "pylori"],
+      "dosages": []
+    },
+    {
+      "id": "long-08",
+      "category": "long",
+      "specialty": "Unfallchirurgie",
+      "targetDurationSec": "12-18",
+      "text": "Diagnose: Distale Radiusfraktur rechts mit leichter Dorsalverkippung nach Sturz auf das ausgestreckte Handgelenk. Periphere Durchblutung, Motorik und Sensibilität sind intakt. Indikation zur palmaren Plattenosteosynthese nach Abschwellung.",
+      "medTerms": ["Distale", "Radiusfraktur", "Dorsalverkippung", "Handgelenk", "Durchblutung", "Motorik", "Sensibilität", "palmaren", "Plattenosteosynthese"],
+      "dosages": []
+    },
+    {
+      "id": "long-09",
+      "category": "long",
+      "specialty": "Radiologie",
+      "targetDurationSec": "12-18",
+      "text": "Magnetresonanztomografie der Lendenwirbelsäule: Mediolateraler Bandscheibenvorfall im Segment L4/L5 links mit deutlicher Kompression der abgehenden Nervenwurzel L5 sowie begleitender Osteochondrose und Spondylarthrose.",
+      "medTerms": ["Magnetresonanztomografie", "Lendenwirbelsäule", "Mediolateraler", "Bandscheibenvorfall", "Kompression", "Nervenwurzel", "Osteochondrose", "Spondylarthrose"],
+      "dosages": ["L4/L5", "L5"]
+    },
+    {
+      "id": "long-10",
+      "category": "long",
+      "specialty": "Nephrologie",
+      "targetDurationSec": "12-18",
+      "text": "Laborverlauf: Unter intravenöser Volumensubstitution mit balancierter Elektrolytlösung rückläufiges Kreatinin von initial 2,4 auf 1,3 mg/dl bei einer glomerulären Filtrationsrate von 58 ml/min. Kalium im Normbereich bei 4,3 mmol/l.",
+      "medTerms": ["Volumensubstitution", "Elektrolytlösung", "Kreatinin", "glomerulären", "Filtrationsrate", "Kalium"],
+      "dosages": ["2,4", "1,3", "58", "4,3"]
+    },
+    {
+      "id": "long-11",
+      "category": "long",
+      "specialty": "Pulmologie",
+      "targetDurationSec": "12-18",
+      "text": "Bei akut exazerbierter COPD GOLD Stadium 3 erhielt die Patientin Prednisolon 40 mg oral für fünf Tage sowie eine intensivierte inhalative Bronchodilatation mit Ipratropiumbromid und Salbutamol.",
+      "medTerms": ["exazerbierter", "COPD", "Prednisolon", "inhalative", "Bronchodilatation", "Ipratropiumbromid", "Salbutamol"],
+      "dosages": ["3", "40 mg"]
+    },
+    {
+      "id": "long-12",
+      "category": "long",
+      "specialty": "Viszeralchirurgie",
+      "targetDurationSec": "12-18",
+      "text": "Operationsbericht: Laparoskopische Cholezystektomie in Intubationsnarkose. Nach übersichtlicher Präparation des Calot-Dreiecks Clipping und Durchtrennung des Ductus cysticus und der Arteria cystica, komplikationslose Bergung der Gallenblase.",
+      "medTerms": ["Operationsbericht", "Laparoskopische", "Cholezystektomie", "Intubationsnarkose", "Präparation", "Calot", "Ductus", "cysticus", "Arteria", "Gallenblase"],
+      "dosages": []
+    },
+    {
+      "id": "long-13",
+      "category": "long",
+      "specialty": "Hämatologie",
+      "targetDurationSec": "12-18",
+      "text": "Blutbild bei Aufnahme: Hämoglobin 9,2 g/dl, mittleres korpuskuläres Volumen 74 fl, Ferritin 8 ng/ml. Zusammenfassend liegt eine ausgeprägte mikrozytäre hypochrome Eisenmangelanämie vor; eine endoskopische Abklärung ist eingeleitet.",
+      "medTerms": ["Hämoglobin", "korpuskuläres", "Ferritin", "mikrozytäre", "hypochrome", "Eisenmangelanämie", "endoskopische"],
+      "dosages": ["9,2", "74", "8"]
+    },
+    {
+      "id": "long-14",
+      "category": "long",
+      "specialty": "Diabetologie",
+      "targetDurationSec": "12-18",
+      "text": "Der HbA1c-Wert beträgt 8,4 Prozent bei wiederholten postprandialen Blutzuckerwerten über 240 mg/dl. Wir ergänzen die bestehende Metformin-Therapie um Empagliflozin 10 mg 1-0-0 und empfehlen eine strukturierte Diabetesschulung.",
+      "medTerms": ["HbA1c", "postprandialen", "Blutzuckerwerten", "Metformin", "Empagliflozin", "Diabetesschulung"],
+      "dosages": ["8,4 %", "240", "10 mg", "1-0-0"]
+    },
+    {
+      "id": "long-15",
+      "category": "long",
+      "specialty": "Kardiologie",
+      "targetDurationSec": "12-18",
+      "text": "Im 12-Kanal-EKG zeigt sich ein normofrequenter Sinusrhythmus mit einer Herzfrequenz von 66 pro Minute, Indifferenztyp, unauffälligen Überleitungszeiten und ohne signifikante ST-Strecken-Veränderungen oder T-Negativierungen.",
+      "medTerms": ["EKG", "normofrequenter", "Sinusrhythmus", "Herzfrequenz", "Indifferenztyp", "Überleitungszeiten", "ST-Strecken", "Negativierungen"],
+      "dosages": ["12", "66"]
+    },
+    {
+      "id": "long-16",
+      "category": "long",
+      "specialty": "Angiologie",
+      "targetDurationSec": "12-18",
+      "text": "Kompressionssonografie der tiefen Beinvenen links: Vollständige Komprimierbarkeit der Vena femoralis communis und Vena poplitea bis in die Unterschenkelvenen, somit kein Hinweis auf eine tiefe Beinvenenthrombose.",
+      "medTerms": ["Kompressionssonografie", "Beinvenen", "Komprimierbarkeit", "Vena", "femoralis", "poplitea", "Beinvenenthrombose"],
+      "dosages": []
+    },
+    {
+      "id": "long-17",
+      "category": "long",
+      "specialty": "Schmerztherapie",
+      "targetDurationSec": "12-18",
+      "text": "Zur analgetischen Therapie verordnen wir Metamizol 500 mg bis zu viermal täglich bei Bedarf sowie Ibuprofen 400 mg nur kurzfristig unter Magenschutz. Bei Persistenz der Schmerzen bitten wir um zeitnahe Wiedervorstellung.",
+      "medTerms": ["analgetischen", "Metamizol", "Ibuprofen", "Magenschutz", "Persistenz", "Wiedervorstellung"],
+      "dosages": ["500 mg", "400 mg"]
+    },
+    {
+      "id": "long-18",
+      "category": "long",
+      "specialty": "Neurologie",
+      "targetDurationSec": "12-18",
+      "text": "Bei transitorischer ischämischer Attacke ohne Nachweis einer hochgradigen Karotisstenose in der Duplexsonografie begannen wir die Sekundärprophylaxe mit Acetylsalicylsäure 100 mg 1-0-0 und Rosuvastatin 20 mg zur Nacht.",
+      "medTerms": ["transitorischer", "ischämischer", "Attacke", "Karotisstenose", "Duplexsonografie", "Sekundärprophylaxe", "Acetylsalicylsäure", "Rosuvastatin"],
+      "dosages": ["100 mg", "1-0-0", "20 mg"]
+    },
+    {
+      "id": "long-19",
+      "category": "long",
+      "specialty": "Allgemeinmedizin",
+      "targetDurationSec": "12-18",
+      "text": "Körperlicher Untersuchungsbefund: Abdomen weich, kein Druckschmerz, keine Abwehrspannung, regelrechte Darmgeräusche über allen vier Quadranten, Nierenlager beidseits klopfschmerzfrei, keine peripheren Ödeme.",
+      "medTerms": ["Untersuchungsbefund", "Abdomen", "Druckschmerz", "Abwehrspannung", "Darmgeräusche", "Quadranten", "Nierenlager", "klopfschmerzfrei", "Ödeme"],
+      "dosages": []
+    },
+    {
+      "id": "long-20",
+      "category": "long",
+      "specialty": "Diktierbefehle",
+      "targetDurationSec": "12-18",
+      "text": "Procedere: Ambulante kardiologische Verlaufskontrolle in drei Monaten, Kontrolle von Blutbild, CRP und Transaminasen durch den Hausarzt innerhalb von sieben Tagen. Der Zeitpunkt der nächsten Impfung wird hausärztlich abgestimmt.",
+      "medTerms": ["Procedere", "kardiologische", "Verlaufskontrolle", "Blutbild", "CRP", "Transaminasen", "Hausarzt", "Zeitpunkt"],
+      "dosages": []
+    },
+    {
+      "id": "silence-01",
+      "category": "silence",
+      "specialty": "Halluzinations-Test",
+      "targetDurationSec": "4",
+      "text": "",
+      "medTerms": [],
+      "dosages": []
+    },
+    {
+      "id": "silence-02",
+      "category": "silence",
+      "specialty": "Halluzinations-Test",
+      "targetDurationSec": "6",
+      "text": "",
+      "medTerms": [],
+      "dosages": []
+    },
+    {
+      "id": "silence-03",
+      "category": "silence",
+      "specialty": "Halluzinations-Test",
+      "targetDurationSec": "8",
+      "text": "",
+      "medTerms": [],
+      "dosages": []
+    },
+    {
+      "id": "silence-04",
+      "category": "silence",
+      "specialty": "Halluzinations-Test (Tastatur/Raumrauschen)",
+      "targetDurationSec": "5",
+      "text": "",
+      "medTerms": [],
+      "dosages": []
+    },
+    {
+      "id": "silence-05",
+      "category": "silence",
+      "specialty": "Halluzinations-Test (Atmen/Räuspern)",
+      "targetDurationSec": "5",
+      "text": "",
+      "medTerms": [],
+      "dosages": []
+    }
+  ]
+}

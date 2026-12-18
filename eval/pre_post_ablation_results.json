@@ -1,0 +1,322 @@
+[
+  {
+    "model": "Med-Parakeet 627M DE (707 MB)",
+    "stage": "1. Roh (kein Pre, kein Post)",
+    "multimed": {
+      "n": 60,
+      "wer_pct": 7.1,
+      "cer_pct": 4.2,
+      "med_term_recall_pct": 93.5,
+      "negation_preservation_pct": 100.0,
+      "negation_total": 28,
+      "lasa_swaps": 0,
+      "lasa_checked": 4,
+      "rtf": 0.042
+    },
+    "fleurs": {
+      "n": 37,
+      "wer_pct": 6.5,
+      "cer_pct": 1.8,
+      "med_term_recall_pct": null,
+      "negation_preservation_pct": 100.0,
+      "negation_total": 4,
+      "lasa_swaps": 0,
+      "lasa_checked": 0,
+      "rtf": 0.039
+    },
+    "gold": {
+      "n": 42,
+      "wer_pct": 27.1,
+      "cer_pct": 11.6,
+      "med_term_recall_pct": 48.4,
+      "dosage_accuracy_pct": 84.8,
+      "negation_preservation_pct": 96.6,
+      "negation_total": 29,
+      "lasa_swaps": 0,
+      "lasa_swap_details": [],
+      "lasa_checked": 52,
+      "silence_halluc_pct": 0.0,
+      "rtf": 0.041
+    }
+  },
+  {
+    "model": "Med-Parakeet 627M DE (707 MB)",
+    "stage": "2. Nur Audio-Preprocessing (80 Hz HPF + Peak-Norm.)",
+    "multimed": {
+      "n": 60,
+      "wer_pct": 7.2,
+      "cer_pct": 4.3,
+      "med_term_recall_pct": 93.5,
+      "negation_preservation_pct": 100.0,
+      "negation_total": 28,
+      "lasa_swaps": 0,
+      "lasa_checked": 4,
+      "rtf": 0.044
+    },
+    "fleurs": {
+      "n": 37,
+      "wer_pct": 6.3,
+      "cer_pct": 1.8,
+      "med_term_recall_pct": null,
+      "negation_preservation_pct": 100.0,
+      "negation_total": 4,
+      "lasa_swaps": 0,
+      "lasa_checked": 0,
+      "rtf": 0.048
+    },
+    "gold": {
+      "n": 42,
+      "wer_pct": 26.5,
+      "cer_pct": 11.1,
+      "med_term_recall_pct": 47.5,
+      "dosage_accuracy_pct": 84.8,
+      "negation_preservation_pct": 96.6,
+      "negation_total": 29,
+      "lasa_swaps": 0,
+      "lasa_swap_details": [],
+      "lasa_checked": 52,
+      "silence_halluc_pct": 0.0,
+      "rtf": 0.048
+    }
+  },
+  {
+    "model": "Med-Parakeet 627M DE (707 MB)",
+    "stage": "3. Nur Post-Processing (ITN + OOV/BfArM + LASA)",
+    "multimed": {
+      "n": 60,
+      "wer_pct": 7.4,
+      "cer_pct": 4.3,
+      "med_term_recall_pct": 93.5,
+      "negation_preservation_pct": 100.0,
+      "negation_total": 28,
+      "lasa_swaps": 0,
+      "lasa_checked": 4,
+      "rtf": 0.042
+    },
+    "fleurs": {
+      "n": 37,
+      "wer_pct": 6.6,
+      "cer_pct": 2.0,
+      "med_term_recall_pct": null,
+      "negation_preservation_pct": 100.0,
+      "negation_total": 4,
+      "lasa_swaps": 0,
+      "lasa_checked": 0,
+      "rtf": 0.039
+    },
+    "gold": {
+      "n": 42,
+      "wer_pct": 19.8,
+      "cer_pct": 7.8,
+      "med_term_recall_pct": 64.8,
+      "dosage_accuracy_pct": 92.4,
+      "negation_preservation_pct": 96.6,
+      "negation_total": 29,
+      "lasa_swaps": 0,
+      "lasa_swap_details": [],
+      "lasa_checked": 52,
+      "silence_halluc_pct": 0.0,
+      "rtf": 0.041
+    }
+  },
+  {
+    "model": "Med-Parakeet 627M DE (707 MB)",
+    "stage": "4. Vollständig (Pre- + Post-Processing)",
+    "multimed": {
+      "n": 60,
+      "wer_pct": 7.5,
+      "cer_pct": 4.4,
+      "med_term_recall_pct": 94.4,
+      "negation_preservation_pct": 100.0,
+      "negation_total": 28,
+      "lasa_swaps": 0,
+      "lasa_checked": 4,
+      "rtf": 0.044
+    },
+    "fleurs": {
+      "n": 37,
+      "wer_pct": 6.4,
+      "cer_pct": 2.0,
+      "med_term_recall_pct": null,
+      "negation_preservation_pct": 100.0,
+      "negation_total": 4,
+      "lasa_swaps": 0,
+      "lasa_checked": 0,
+      "rtf": 0.048
+    },
+    "gold": {
+      "n": 42,
+      "wer_pct": 19.4,
+      "cer_pct": 8.0,
+      "med_term_recall_pct": 66.4,
+      "dosage_accuracy_pct": 90.9,
+      "negation_preservation_pct": 96.6,
+      "negation_total": 29,
+      "lasa_swaps": 0,
+      "lasa_swap_details": [],
+      "lasa_checked": 52,
+      "silence_halluc_pct": 0.0,
+      "rtf": 0.048
+    }
+  },
+  {
+    "model": "Med-FastConformer 115M DE (149 MB)",
+    "stage": "1. Roh (kein Pre, kein Post)",
+    "multimed": {
+      "n": 60,
+      "wer_pct": 14.3,
+      "cer_pct": 9.5,
+      "med_term_recall_pct": 82.2,
+      "negation_preservation_pct": 89.3,
+      "negation_total": 28,
+      "lasa_swaps": 0,
+      "lasa_checked": 4,
+      "rtf": 0.016
+    },
+    "fleurs": {
+      "n": 37,
+      "wer_pct": 11.8,
+      "cer_pct": 9.6,
+      "med_term_recall_pct": null,
+      "negation_preservation_pct": 100.0,
+      "negation_total": 4,
+      "lasa_swaps": 0,
+      "lasa_checked": 0,
+      "rtf": 0.016
+    },
+    "gold": {
+      "n": 42,
+      "wer_pct": 85.6,
+      "cer_pct": 68.8,
+      "med_term_recall_pct": 26.2,
+      "dosage_accuracy_pct": 0.0,
+      "negation_preservation_pct": 100.0,
+      "negation_total": 29,
+      "lasa_swaps": 0,
+      "lasa_swap_details": [],
+      "lasa_checked": 52,
+      "silence_halluc_pct": 0.0,
+      "rtf": 0.016
+    }
+  },
+  {
+    "model": "Med-FastConformer 115M DE (149 MB)",
+    "stage": "2. Nur Audio-Preprocessing (80 Hz HPF + Peak-Norm.)",
+    "multimed": {
+      "n": 60,
+      "wer_pct": 14.5,
+      "cer_pct": 9.4,
+      "med_term_recall_pct": 82.2,
+      "negation_preservation_pct": 89.3,
+      "negation_total": 28,
+      "lasa_swaps": 0,
+      "lasa_checked": 4,
+      "rtf": 0.016
+    },
+    "fleurs": {
+      "n": 37,
+      "wer_pct": 11.5,
+      "cer_pct": 9.4,
+      "med_term_recall_pct": null,
+      "negation_preservation_pct": 100.0,
+      "negation_total": 4,
+      "lasa_swaps": 0,
+      "lasa_checked": 0,
+      "rtf": 0.016
+    },
+    "gold": {
+      "n": 42,
+      "wer_pct": 85.2,
+      "cer_pct": 69.7,
+      "med_term_recall_pct": 25.4,
+      "dosage_accuracy_pct": 0.0,
+      "negation_preservation_pct": 100.0,
+      "negation_total": 29,
+      "lasa_swaps": 0,
+      "lasa_swap_details": [],
+      "lasa_checked": 52,
+      "silence_halluc_pct": 0.0,
+      "rtf": 0.016
+    }
+  },
+  {
+    "model": "Med-FastConformer 115M DE (149 MB)",
+    "stage": "3. Nur Post-Processing (ITN + OOV/BfArM + LASA)",
+    "multimed": {
+      "n": 60,
+      "wer_pct": 14.2,
+      "cer_pct": 9.1,
+      "med_term_recall_pct": 82.2,
+      "negation_preservation_pct": 89.3,
+      "negation_total": 28,
+      "lasa_swaps": 0,
+      "lasa_checked": 4,
+      "rtf": 0.016
+    },
+    "fleurs": {
+      "n": 37,
+      "wer_pct": 10.5,
+      "cer_pct": 7.5,
+      "med_term_recall_pct": null,
+      "negation_preservation_pct": 100.0,
+      "negation_total": 4,
+      "lasa_swaps": 0,
+      "lasa_checked": 0,
+      "rtf": 0.016
+    },
+    "gold": {
+      "n": 42,
+      "wer_pct": 64.9,
+      "cer_pct": 44.8,
+      "med_term_recall_pct": 36.9,
+      "dosage_accuracy_pct": 33.3,
+      "negation_preservation_pct": 100.0,
+      "negation_total": 29,
+      "lasa_swaps": 0,
+      "lasa_swap_details": [],
+      "lasa_checked": 52,
+      "silence_halluc_pct": 0.0,
+      "rtf": 0.016
+    }
+  },
+  {
+    "model": "Med-FastConformer 115M DE (149 MB)",
+    "stage": "4. Vollständig (Pre- + Post-Processing)",
+    "multimed": {
+      "n": 60,
+      "wer_pct": 14.5,
+      "cer_pct": 9.1,
+      "med_term_recall_pct": 82.2,
+      "negation_preservation_pct": 89.3,
+      "negation_total": 28,
+      "lasa_swaps": 0,
+      "lasa_checked": 4,
+      "rtf": 0.016
+    },
+    "fleurs": {
+      "n": 37,
+      "wer_pct": 10.4,
+      "cer_pct": 7.5,
+      "med_term_recall_pct": null,
+      "negation_preservation_pct": 100.0,
+      "negation_total": 4,
+      "lasa_swaps": 0,
+      "lasa_checked": 0,
+      "rtf": 0.016
+    },
+    "gold": {
+      "n": 42,
+      "wer_pct": 65.4,
+      "cer_pct": 46.7,
+      "med_term_recall_pct": 36.9,
+      "dosage_accuracy_pct": 31.8,
+      "negation_preservation_pct": 100.0,
+      "negation_total": 29,
+      "lasa_swaps": 0,
+      "lasa_swap_details": [],
+      "lasa_checked": 52,
+      "silence_halluc_pct": 0.0,
+      "rtf": 0.016
+    }
+  }
+]
