@@ -71,7 +71,8 @@ export function extractTemplateSlots(templateBody: string): ParsedSlot[] {
     seen.add(dedupeKey);
 
     const kind = inferSlotKind(rawLabel);
-    const preferDeterministic = kind === 'befund' || kind === 'vitalwerte' || kind === 'medikation';
+    const preferDeterministic =
+      kind === 'diagnosen' || kind === 'befund' || kind === 'vitalwerte' || kind === 'medikation';
 
     slots.push({
       key: rawLabel,

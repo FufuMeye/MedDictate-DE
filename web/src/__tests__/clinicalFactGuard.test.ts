@@ -45,4 +45,17 @@ describe('clinicalFactGuard', () => {
     expect(report.unsupportedOrgans).toContain('Neurologie');
     expect(report.unsupportedOrgans).toContain('Abdomen');
   });
+
+  it('catches invented chronic comorbidities, therapies, and numbered list expansion on short inputs', () => {
+    const source = 'NSTEMI bei 3 Gefäß KHK';
+    const halluc =
+      '1. NSTEMI bei 3-Gefäß-KHK. 2. Morbus Parkinson. 3. Osteoporose. 4. Diabetes mellitus. Antibiotische Therapie eingeleitet.';
+    const report = auditLetterFacts(source, halluc);
+    expect(report.status).toBe('critical');
+    expect(report.inventedEntities).toContain('Morbus Parkinson');
+    expect(report.inventedEntities).toContain('Osteoporose');
+    expect(report.inventedEntities).toContain('Diabetes mellitus');
+    expect(report.inventedEntities).toContain('Antibiotische Therapie');
+    expect(report.expansionOverflow).toBe(true);
+  });
 });

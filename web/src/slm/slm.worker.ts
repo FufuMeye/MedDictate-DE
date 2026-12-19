@@ -177,6 +177,30 @@ self.onmessage = async (event: MessageEvent<SlmWorkerInbound>) => {
       env.allowLocalModels = false;
       env.useBrowserCache = true;
 
+      // One-time cache refresh for the tiny 177 KB .onnx graph header (keeps the 800 MB .onnx_data cached!)
+      if (spec.id === 'med-arztbrief-lfm25-1.2b' && typeof caches !== 'undefined') {
+        try {
+          const cache = await caches.open('transformers-cache');
+          const markerKey = 'https://meddictate.local/cache-marker/lfm25-v2-stdconv-opset21';
+          const hasMarker = await cache.match(markerKey);
+          if (!hasMarker) {
+            const keys = await cache.keys();
+            for (const req of keys) {
+              if (
+                req.url.includes('med-arztbrief-lfm25-1.2b-de-onnx') &&
+                req.url.endsWith('.onnx') &&
+                !req.url.endsWith('.onnx_data')
+              ) {
+                await cache.delete(req);
+              }
+            }
+            await cache.put(markerKey, new Response('ok'));
+          }
+        } catch {
+          // Ignore CacheStorage restrictions
+        }
+      }
+
       const fileProgress = new Map<string, { loaded: number; total: number }>();
 
       const onProgress = (ev: {

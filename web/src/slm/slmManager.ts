@@ -158,7 +158,8 @@ export class SlmManager {
       const slot = populated[i];
       const rawInput = (params.slotValues[slot.key] ?? '').trim();
 
-      if (params.skipDeterministicSlots && slot.preferDeterministic) {
+      const inputWords = rawInput.split(/\s+/).filter(Boolean).length;
+      if ((params.skipDeterministicSlots && slot.preferDeterministic) || inputWords < 4) {
         params.onSlotStatus?.({
           slotKey: slot.key,
           index: i + 1,
@@ -176,7 +177,7 @@ export class SlmManager {
         continue;
       }
 
-      // Pass 1: Isolated single-slot generation (fresh KV-cache)
+      // Pass 1: Isolated single-slot generation (fresh KV-cache, proportionally capped length)
       params.onSlotStatus?.({
         slotKey: slot.key,
         index: i + 1,
@@ -185,14 +186,15 @@ export class SlmManager {
       });
 
       const messages = buildSlotMessages(slot, rawInput, params.mode, spec);
-      const maxTokens =
+      const baseMaxTokens =
         slot.kind === 'verlauf'
-          ? 280
+          ? 260
           : slot.kind === 'befund'
-            ? 260
+            ? 240
             : slot.kind === 'anamnese'
-              ? 220
-              : 180;
+              ? 200
+              : 160;
+      const maxTokens = Math.min(baseMaxTokens, Math.max(48, Math.round(inputWords * 2.6 + 32)));
       const firstPass = await this.generateSingle(messages, maxTokens, (partial, tps) => {
         const cleaned = sanitizeSlmSlotOutput(partial, slot.key);
         if (cleaned) {

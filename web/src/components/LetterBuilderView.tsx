@@ -875,6 +875,16 @@ export function LetterBuilderView({
                           Ungenanntes Organ ergänzt: {org}
                         </span>
                       ))}
+                      {factReport.inventedEntities.map((ent) => (
+                        <span key={`ie-${ent}`} className="badge badge-danger">
+                          Nicht belegte Diagnose/Therapie: {ent}
+                        </span>
+                      ))}
+                      {factReport.expansionOverflow && (
+                        <span className="badge badge-danger">
+                          Zu stark ausgeschmückt – bitte prüfen
+                        </span>
+                      )}
                       {factReport.droppedNumbers.map((n) => (
                         <span key={`drn-${n}`} className="badge badge-warning mono">
                           Weggelassene Zahl: {n}

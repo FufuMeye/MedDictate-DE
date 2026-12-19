@@ -76,11 +76,13 @@ describe('SLM slotPrompts & registry', () => {
 
   it('expands ambiguous German ward shorthand before SLM prompting without altering numbers', () => {
     const out = normalizeClinicalShorthandForSlm(
-      '66 J. m, SpO2 89 % RL, AG rechts aufgehoben, VHF bds.'
+      '66 J. m, 40 py, SpO2 89 % RL, AG rechts aufgehoben, Koro, VHF bds.'
     );
     expect(out).toContain('66-jähriger männlicher Patient');
+    expect(out).toContain('Nikotinabusus (40 Packungsjahre)');
     expect(out).toContain('89 % unter Raumluft');
     expect(out).toContain('Atemgeräusch rechts');
+    expect(out).toContain('Koronarangiographie');
     expect(out).toContain('Vorhofflimmern');
     expect(out).toContain('beidseits');
   });

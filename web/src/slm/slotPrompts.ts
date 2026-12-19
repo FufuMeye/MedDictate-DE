@@ -40,6 +40,8 @@ export function normalizeClinicalShorthandForSlm(raw: string): string {
   out = out.replace(/\b(\d{1,3})\s*(?:J\.?|j\.?)\s*,?\s*m\b(?![a-zäöüß])/g, '$1-jähriger männlicher Patient');
   out = out.replace(/\b(\d{1,3})\s*(?:J\.?|j\.?)\s*,?\s*w\b(?![a-zäöüß])/g, '$1-jährige weibliche Patientin');
   // Unambiguous German physical-exam / ward abbreviations
+  out = out.replace(/\b(\d{1,3})\s*py\b/gi, 'Nikotinabusus ($1 Packungsjahre)');
+  out = out.replace(/\bKoro\b/g, 'Koronarangiographie');
   out = out.replace(/\bAG\s+(rechts|links|beidseits|bds\.?|re\.|li\.|abgeschwächt|aufgehoben|vesikulär)/gi, 'Atemgeräusch $1');
   out = out.replace(/\b(\d{2,3}\s*%)\s+RL\b/g, '$1 unter Raumluft');
   out = out.replace(/\bVHF\b/g, 'Vorhofflimmern');
@@ -117,6 +119,12 @@ export function buildFactRepairMessages(
   }
   if (report.unsupportedOrgans.length > 0) {
     issues.push(`Entferne nicht untersuchte/nicht genannte Organbefunde: ${report.unsupportedOrgans.join(', ')}`);
+  }
+  if (report.inventedEntities.length > 0) {
+    issues.push(`Entferne vollständig erfundene Diagnosen/Therapien: ${report.inventedEntities.join(', ')}`);
+  }
+  if (report.expansionOverflow) {
+    issues.push('Fasse dich deutlich knapper (maximal 1 bis 2 kurze Sätze) und füge keine zusätzlichen Listenpunkte oder Fakten hinzu');
   }
 
   return [

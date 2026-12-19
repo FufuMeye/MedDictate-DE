@@ -23,6 +23,8 @@ export interface FactGuardReport {
   droppedDrugs: string[];
   lateralizationFlips: string[];
   unsupportedOrgans: string[];
+  inventedEntities: string[];
+  expansionOverflow: boolean;
 }
 
 const CLINICAL_NUMBER_RE =
@@ -209,12 +211,46 @@ export function auditLetterFacts(sourceText: string, generatedText: string): Fac
     }
   }
 
+  // 7. Invented major clinical diagnoses / therapies guard (catches memorized training comorbidities)
+  const inventedEntities: string[] = [];
+  const entityRules: Array<{ name: string; srcRe: RegExp; genRe: RegExp }> = [
+    { name: 'Arterielle Hypertonie', srcRe: /\b(hyperton\w*|htn\b|bluthochdruck)\b/i, genRe: /\b(hyperton\w*|bluthochdruck)\b/i },
+    { name: 'Diabetes mellitus', srcRe: /\b(diabet\w*|dm\s*(?:typ|1|2)|hba1c)\b/i, genRe: /\b(diabetes\s+mellitus|typ-?2-?diabetes)\b/i },
+    { name: 'Vorhofflimmern', srcRe: /\b(vorhofflimmern|vhf\b|afib)\b/i, genRe: /\b(vorhofflimmern)\b/i },
+    { name: 'Morbus Parkinson', srcRe: /\b(parkinson\w*|l-?dopa|levodopa)\b/i, genRe: /\b(parkinson\w*)\b/i },
+    { name: 'Osteoporose', srcRe: /\b(osteoporos\w*|wirbelkörperfraktur\w*)\b/i, genRe: /\b(osteoporos\w*|wirbelkörperfraktur\w*)\b/i },
+    { name: 'BPH / Prostatahyperplasie', srcRe: /\b(bph\b|prostata\w*|tamsulosin)\b/i, genRe: /\b(prostatahyperplasie|bph\b)\b/i },
+    { name: 'Niereninsuffizienz / CKD', srcRe: /\b(ckd\b|niereninsuffizienz|kreatinin|krea\b|egfr|dialyse)\b/i, genRe: /\b(niereninsuffizienz|ckd\s*g?\d)\b/i },
+    { name: 'pAVK', srcRe: /\b(pavk\b|verschlusskrankheit)\b/i, genRe: /\b(pavk\b|periphere\s+arterielle\s+verschlusskrankheit)\b/i },
+    { name: 'COPD', srcRe: /\b(copd\b|emphysem|gold\s*[iv1-4])\b/i, genRe: /\b(copd\b)\b/i },
+    { name: 'Antibiotische Therapie', srcRe: /\b(antibiot\w*|cef\w+|amoxi\w+|piperacillin|meropenem|infekt|pneumonie|hwi|sepsis)\b/i, genRe: /\b(antibiot\w+)\b/i },
+    { name: 'Physiotherapie', srcRe: /\b(physio\w*|krankengymnastik|mobilisation|reha\w*)\b/i, genRe: /\b(physiotherap\w*)\b/i },
+    { name: 'Allergien', srcRe: /\b(allerg\w*|unverträglich\w*)\b/i, genRe: /\b(allergie\w*)\b/i },
+    { name: 'Hauptstamm-Läsion', srcRe: /\b(hauptstamm|riva|rcx|rca|lad|stenose|läsion)\b/i, genRe: /\b(hauptstamm|hauptkoronar\w*|läsion\s+im\s+distalen)\b/i },
+  ];
+  for (const rule of entityRules) {
+    if (!rule.srcRe.test(sourceText) && rule.genRe.test(generatedText)) {
+      inventedEntities.push(rule.name);
+    }
+  }
+
+  // 8. Expansion overflow guard (prevents blowing up 3-15 word notes or inventing numbered diagnosis lists)
+  const srcWords = sourceText.trim().split(/\s+/).filter(Boolean).length;
+  const genWords = generatedText.trim().split(/\s+/).filter(Boolean).length;
+  const srcHasNumberedList = /\b2\.\s+[A-ZÄÖÜ]/.test(sourceText);
+  const genHasNumberedList = /\b2\.\s+[A-ZÄÖÜ]/.test(generatedText);
+  const expansionOverflow =
+    (!srcHasNumberedList && genHasNumberedList) ||
+    (srcWords > 0 && srcWords <= 20 && genWords > Math.max(30, srcWords * 3.5));
+
   const hasCritical =
     unsupportedNumbers.length > 0 ||
     droppedNegations.length > 0 ||
     unsupportedDrugs.length > 0 ||
     lateralizationFlips.length > 0 ||
-    unsupportedOrgans.length > 0;
+    unsupportedOrgans.length > 0 ||
+    inventedEntities.length > 0 ||
+    expansionOverflow;
   const hasWarning = droppedNumbers.length > 0 || droppedDrugs.length > 0;
 
   return {
@@ -229,5 +265,7 @@ export function auditLetterFacts(sourceText: string, generatedText: string): Fac
     droppedDrugs,
     lateralizationFlips,
     unsupportedOrgans,
+    inventedEntities,
+    expansionOverflow,
   };
 }
