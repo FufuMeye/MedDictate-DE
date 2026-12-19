@@ -9,9 +9,9 @@ export interface ChatMessage {
 
 const SLOT_STYLE_HINTS: Record<ParsedSlot['kind'], string> = {
   anamnese:
-    'Formuliere 2 bis 4 sachliche deutsche Sätze im neutralen klinischen Berichts- oder Konjunktiv-I-Stil. Behalte zeitliche Angaben, Vorerkrankungen und jede Verneinung (kein/ohne/Ausschluss) exakt bei.',
+    'Formuliere 1 bis 3 fließende, sachliche deutsche Sätze im neutralen klinischen Berichtsstil. Nenne KEIN Patientenalter und KEINEN Einweiser, wenn sie nicht explizit in der Eingabe stehen. Erwähne KEINE Allergien oder Vorerkrankungen, die nicht in der Eingabe stehen.',
   verlauf:
-    'Formuliere einen sachlichen klinischen Verlaufs- bzw. Epikrise-Absatz im deutschen Arztbrief-Nominalstil (Präteritum). Übernimm alle Untersuchungen, Therapien, Zahlen und Dosierungen unverändert.',
+    'Formuliere 1 bis 3 fließende, sachliche Sätze im deutschen Arztbrief-Nominalstil (Präteritum) ausschließlich aus den genannten Stichpunkten. Übernimm alle Untersuchungen, Therapien, Zahlen und Dosierungen unverändert.',
   procedere:
     'Formuliere klare, knappe Weiterbehandlungsempfehlungen in 1 bis 3 sachlichen Sätzen oder kurzen Spiegelstrichen für die weiterbehandelnde Praxis.',
   diagnosen:
@@ -148,10 +148,11 @@ export function buildFactRepairMessages(
 }
 
 /**
- * Cleans any residual reasoning tags, chatbot preambles, markdown fences, or
- * duplicated section headings from a small model's slot output.
+ * Cleans any residual reasoning tags, chatbot preambles, markdown fences,
+ * duplicated section headings, or ungrounded boilerplate patient age prefixes
+ * (e.g. "Die 55-jährige Patientin" when no age was present in the input).
  */
-export function sanitizeSlmSlotOutput(raw: string, slotKey: string): string {
+export function sanitizeSlmSlotOutput(raw: string, slotKey: string, rawInput?: string): string {
   let out = raw;
 
   // 1. Strip any <think>...</think> blocks (closed or unclosed)
@@ -175,6 +176,17 @@ export function sanitizeSlmSlotOutput(raw: string, slotKey: string): string {
 
   // 5. Strip accidental stray markdown bold markers, outer quotes & normalize excess whitespace
   out = out.replace(/^\*+\s*/, '').replace(/^["„]+|["“]+$/g, '').replace(/\n{3,}/g, '\n\n').trim();
+
+  // 6. Strip hallucinated boilerplate age ("Die 55-jährige Patientin") if that exact age wasn't in rawInput
+  if (rawInput) {
+    out = out.replace(
+      /^(Die|Der)\s+(\d{2,3})-jährige[rn]?\s+(Patientin|Patient)\b/,
+      (full, art: string, age: string, noun: string) => {
+        const hasExactAge = new RegExp(`\\b${age}\\b`).test(rawInput);
+        return hasExactAge ? full : `${art} ${noun}`;
+      }
+    );
+  }
 
   return out;
 }

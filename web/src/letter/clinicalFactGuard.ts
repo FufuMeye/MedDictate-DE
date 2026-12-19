@@ -145,11 +145,17 @@ export function auditLetterFacts(sourceText: string, generatedText: string): Fac
   const genNegs = extractNegationCounts(generatedText);
   const droppedNegations: string[] = [];
   let totalSrcNegs = 0;
-  for (const [stem, info] of srcNegs.entries()) {
-    totalSrcNegs += info.count;
-    const genCount = genNegs.get(stem)?.count ?? 0;
-    if (genCount < info.count) {
-      droppedNegations.push(info.sample);
+  let totalGenNegs = 0;
+  for (const info of srcNegs.values()) totalSrcNegs += info.count;
+  for (const info of genNegs.values()) totalGenNegs += info.count;
+  // Allow clinical paraphrasing of negations (e.g., "keine Alkohol" -> "Alkoholkonsum verneint" / "ohne Alkohol")
+  // and only flag when total negation polarity count actually drops.
+  if (totalGenNegs < totalSrcNegs) {
+    for (const [stem, info] of srcNegs.entries()) {
+      const genCount = genNegs.get(stem)?.count ?? 0;
+      if (genCount < info.count) {
+        droppedNegations.push(info.sample);
+      }
     }
   }
 
@@ -241,7 +247,7 @@ export function auditLetterFacts(sourceText: string, generatedText: string): Fac
   const genHasNumberedList = /\b2\.\s+[A-ZÄÖÜ]/.test(generatedText);
   const expansionOverflow =
     (!srcHasNumberedList && genHasNumberedList) ||
-    (srcWords > 0 && srcWords <= 20 && genWords > Math.max(30, srcWords * 3.5));
+    (srcWords > 0 && srcWords <= 15 && genWords > Math.max(48, srcWords * 4.5));
 
   const hasCritical =
     unsupportedNumbers.length > 0 ||

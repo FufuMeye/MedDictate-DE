@@ -42,6 +42,13 @@ describe('SLM slotPrompts & registry', () => {
       'Der Patient berichtete über seit zwei Tagen bestehende Dyspnoe ohne Fieber.'
     );
     expect(sanitizeSlmSlotOutput('**Anamnese:**\n\nKein Fieber.', 'Anamnese')).toBe('Kein Fieber.');
+    expect(
+      sanitizeSlmSlotOutput(
+        'Die 55-jährige Patientin stellte sich mit Thoraxschmerzen vor.',
+        'Anamnese',
+        'kam mit Thoraxschmerzen, 40 py'
+      )
+    ).toBe('Die Patientin stellte sich mit Thoraxschmerzen vor.');
   });
 
   it('recommends ultra-light LFM2-350M on 4 GB clinic PCs and fine-tuned Med-Arztbrief on >= 8 GB', () => {

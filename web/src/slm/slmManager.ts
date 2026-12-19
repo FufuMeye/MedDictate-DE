@@ -159,7 +159,7 @@ export class SlmManager {
       const rawInput = (params.slotValues[slot.key] ?? '').trim();
 
       const inputWords = rawInput.split(/\s+/).filter(Boolean).length;
-      if ((params.skipDeterministicSlots && slot.preferDeterministic) || inputWords < 4) {
+      if ((params.skipDeterministicSlots && slot.preferDeterministic) || inputWords < 3) {
         params.onSlotStatus?.({
           slotKey: slot.key,
           index: i + 1,
@@ -196,7 +196,7 @@ export class SlmManager {
               : 160;
       const maxTokens = Math.min(baseMaxTokens, Math.max(48, Math.round(inputWords * 2.6 + 32)));
       const firstPass = await this.generateSingle(messages, maxTokens, (partial, tps) => {
-        const cleaned = sanitizeSlmSlotOutput(partial, slot.key);
+        const cleaned = sanitizeSlmSlotOutput(partial, slot.key, rawInput);
         if (cleaned) {
           params.onSlotStream?.(slot.key, cleaned, tps);
         }
@@ -204,7 +204,7 @@ export class SlmManager {
 
       if (this.aborted) break;
 
-      let candidate = sanitizeSlmSlotOutput(firstPass.text, slot.key);
+      let candidate = sanitizeSlmSlotOutput(firstPass.text, slot.key, rawInput);
       if (!candidate) {
         candidate = rawInput;
       }
@@ -225,7 +225,7 @@ export class SlmManager {
 
         const repairMsgs = buildFactRepairMessages(slot, rawInput, candidate, report, spec);
         const repairPass = await this.generateSingle(repairMsgs, maxTokens, (partial, tps) => {
-          const cleaned = sanitizeSlmSlotOutput(partial, slot.key);
+          const cleaned = sanitizeSlmSlotOutput(partial, slot.key, rawInput);
           if (cleaned) {
             params.onSlotStream?.(slot.key, cleaned, tps);
           }
@@ -233,7 +233,7 @@ export class SlmManager {
 
         if (this.aborted) break;
 
-        const repaired = sanitizeSlmSlotOutput(repairPass.text, slot.key);
+        const repaired = sanitizeSlmSlotOutput(repairPass.text, slot.key, rawInput);
         const repairedReport = repaired ? auditLetterFacts(rawInput, repaired) : null;
         finalTps = repairPass.tokensPerSec;
 

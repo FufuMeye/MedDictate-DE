@@ -46,6 +46,15 @@ describe('clinicalFactGuard', () => {
     expect(report.unsupportedOrgans).toContain('Abdomen');
   });
 
+  it('accepts valid German clinical negation paraphrases (keine -> verneint/ohne)', () => {
+    const source = 'Thoraxschmerzen, 40 py, keine Alkohol.';
+    const fluent =
+      'Die Vorstellung erfolgte bei Thoraxschmerzen und einem Nikotinabusus (40 Packungsjahre). Alkoholkonsum wurde verneint.';
+    const report = auditLetterFacts(source, fluent);
+    expect(report.status).toBe('ok');
+    expect(report.droppedNegations).toEqual([]);
+  });
+
   it('catches invented chronic comorbidities, therapies, and numbered list expansion on short inputs', () => {
     const source = 'NSTEMI bei 3 Gefäß KHK';
     const halluc =
