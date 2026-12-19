@@ -330,11 +330,12 @@ self.onmessage = async (event: MessageEvent<SlmWorkerInbound>) => {
       activeStoppingCriteria = stoppingCriteria;
 
       // Fresh generate() call = completely fresh KV-cache for this single slot!
+      // repetition_penalty: 1.0 avoids penalizing exact clinical numbers/terms already in the input prompt
       await model.generate({
         ...inputs,
         max_new_tokens: msg.maxNewTokens ?? 220,
         do_sample: false,
-        repetition_penalty: 1.08,
+        repetition_penalty: 1.0,
         streamer,
         stopping_criteria: [stoppingCriteria],
       });
