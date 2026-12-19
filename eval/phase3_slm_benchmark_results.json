@@ -1,0 +1,34 @@
+[
+  {
+    "label": "BASIS: Qwen3-0.6B (untrainiert)",
+    "halluc_slot_pct": 4.2,
+    "num_recall_pct": 56.9,
+    "neg_pres_pct": 20.0,
+    "style_f1_pct": 14.3,
+    "tok_per_sec_gpu": 24.1
+  },
+  {
+    "label": "BASIS: LFM2-350M (untrainiert)",
+    "halluc_slot_pct": 22.9,
+    "num_recall_pct": 43.1,
+    "neg_pres_pct": 23.3,
+    "style_f1_pct": 10.7,
+    "tok_per_sec_gpu": 51.6
+  },
+  {
+    "label": "NEU: Med-Arztbrief Qwen3-0.6B DE",
+    "halluc_slot_pct": 37.5,
+    "num_recall_pct": 33.3,
+    "neg_pres_pct": 63.3,
+    "style_f1_pct": 16.2,
+    "tok_per_sec_gpu": 24.0
+  },
+  {
+    "label": "NEU: Med-Arztbrief LFM2-350M DE",
+    "halluc_slot_pct": 45.8,
+    "num_recall_pct": 24.5,
+    "neg_pres_pct": 56.7,
+    "style_f1_pct": 15.3,
+    "tok_per_sec_gpu": 50.8
+  }
+]

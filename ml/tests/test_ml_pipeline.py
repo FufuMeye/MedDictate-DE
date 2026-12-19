@@ -17,6 +17,7 @@ from german_num_to_words import (
     int_to_german_words,
     normalize_for_fastconformer_115m,
 )
+from prepare_arztbrief_slot_dataset import audit_slot_pair, parse_letter_sections
 from run_medasr_bench_de import score_lasa_swaps, score_negation_preservation
 from synthetic_generator import build_leakage_free_text_splits
 from text_normalizer import normalize_german_clinical_text
@@ -142,7 +143,7 @@ def test_synthetic_splits_are_leakage_free_and_respect_missed_terms() -> None:
 def test_colab_notebooks_valid_json_and_python_syntax() -> None:
     nb_dir = ROOT / "notebooks"
     notebooks = sorted(nb_dir.glob("*.ipynb"))
-    assert len(notebooks) == 6
+    assert len(notebooks) == 7
 
     for nb_path in notebooks:
         nb = json.loads(nb_path.read_text(encoding="utf-8"))
@@ -156,3 +157,20 @@ def test_colab_notebooks_valid_json_and_python_syntax() -> None:
             code = "".join(src_lines)
             # Ensure every non-magic Python cell parses cleanly with zero syntax errors
             ast.parse(code, filename=f"{nb_path.name}#cell{idx}")
+
+
+def test_arztbrief_slot_parser_and_fact_guard() -> None:
+    sample = (
+        "=== DIAGNOSEN === NSTEMI bei bekannter koronarer Zweigefäßerkrankung === ANAMNESE === Aufnahme bei seit 2 Tagen "
+        "bestehendem Thoraxschmerz, kein Fieber. === PROCEDERE === Hausärztliche Kontrolle der Laborwerte in 7 Tagen empfohlen."
+    )
+    sections = parse_letter_sections(sample)
+    assert "Anamnese" in sections and "kein Fieber" in sections["Anamnese"]
+    assert "Procedere" in sections and "7 Tagen" in sections["Procedere"]
+
+    audit_ok = audit_slot_pair("Metoprolol 47,5 mg, kein Fieber.", "Metoprolol 47,5 mg 1-0-1? Nein: Metoprolol 47,5 mg, kein Fieber.")
+    assert audit_ok["unsupported_drugs"] == []
+    audit_bad = audit_slot_pair("Cefotaxim 2 g, kein Fieber.", "Cefuroxim 500 mg, Fieber.")
+    assert "Cefuroxim" in audit_bad["unsupported_drugs"]
+    assert "500 mg" in audit_bad["unsupported_numbers"]
+    assert "kein" in audit_bad["dropped_negations"]

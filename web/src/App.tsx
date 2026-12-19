@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { BookOpen, SlidersHorizontal, AudioLines, Moon, Sun } from 'lucide-react';
 import { DictationStudio } from './components/DictationStudio';
 import { HardwareDiagnostics } from './components/HardwareDiagnostics';
+import { LetterBuilderView } from './components/LetterBuilderView';
 import { LexiconDrawer } from './components/LexiconDrawer';
 import { MethodologyView } from './components/MethodologyView';
 import { ModelsHubView } from './components/ModelsHubView';
@@ -14,7 +15,7 @@ import type { ComputeDevice, EngineId, ModelSourceMode } from './engines/types';
 import { loadCustomLexicon, saveCustomLexicon, type LexiconEntry } from './postprocess/medicalLexicon';
 import { DEFAULT_POSTPROCESS_OPTIONS, type PostProcessOptions } from './postprocess/pipeline';
 
-type ActiveTab = 'dictation' | 'methodology' | 'models';
+type ActiveTab = 'dictation' | 'letter' | 'methodology' | 'models';
 
 function detectDefaultSourceMode(): ModelSourceMode {
   if (typeof window === 'undefined') return 'offline-local';
@@ -34,6 +35,9 @@ export function App() {
   const [edgeStatus, setEdgeStatus] = useState<EdgeLocalAvailabilityStatus | null>(null);
   const [lexiconOpen, setLexiconOpen] = useState(false);
   const [diagOpen, setDiagOpen] = useState(false);
+  const [incomingDictation, setIncomingDictation] = useState<{ id: number; text: string } | null>(
+    null
+  );
   const [theme, setTheme] = useState<'light' | 'dark'>(() => {
     if (typeof document !== 'undefined' && document.documentElement.dataset.theme === 'dark') {
       return 'dark';
@@ -74,6 +78,12 @@ export function App() {
     setActiveTab('dictation');
   };
 
+  const handleSendDictationToLetter = (text: string) => {
+    if (!text.trim()) return;
+    setIncomingDictation({ id: Date.now(), text });
+    setActiveTab('letter');
+  };
+
   return (
     <div className="app-shell">
       <header className="topbar">
@@ -90,6 +100,12 @@ export function App() {
             onClick={() => setActiveTab('dictation')}
           >
             Diktat
+          </button>
+          <button
+            className={`nav-tab ${activeTab === 'letter' ? 'active' : ''}`}
+            onClick={() => setActiveTab('letter')}
+          >
+            Arztbrief
           </button>
           <button
             className={`nav-tab ${activeTab === 'methodology' ? 'active' : ''}`}
@@ -140,6 +156,15 @@ export function App() {
             onChangePostProcessOptions={setPostProcessOptions}
             hardware={hardware}
             edgeStatus={edgeStatus}
+            onSendToLetter={handleSendDictationToLetter}
+          />
+        )}
+
+        {activeTab === 'letter' && (
+          <LetterBuilderView
+            incomingDictation={incomingDictation}
+            onConsumeIncomingDictation={() => setIncomingDictation(null)}
+            hardware={hardware}
           />
         )}
 

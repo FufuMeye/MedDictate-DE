@@ -79,6 +79,32 @@ export const HF_ARTIFACTS: HuggingFaceArtifact[] = [
     ],
   },
   {
+    id: 'med-arztbrief-lfm25-1.2b-de',
+    kind: 'model',
+    title: 'Med-Arztbrief LFM2.5 1.2B DE (ONNX Q4 / Q4F16)',
+    repoSlug: 'med-arztbrief-lfm25-1.2b-de-onnx',
+    architecture: 'LFM2.5 Hybrid Conv+Attention · 1.2B Parameter · LoRA DE-Med · Q4/Q4F16',
+    sizeLabel: '799 MB (WebGPU) / 885 MB (CPU)',
+    ramRequirement: 'ab 4–8 GB RAM',
+    license: 'CC-BY-NC-4.0',
+    baseModel: 'LiquidAI/LFM2.5-1.2B-Instruct',
+    summary:
+      'Spezialisiertes lokales Arztbrief-SLM für abschnittsweise Formulierung (Anamnese, Befund, Verlauf, Procedere) direkt im Browser via Transformers.js v4. Trainiert per 1:1-Reverse-Back-Translation mit bidirektionalem Fakten-Wächter, Teilbefund-Slices und LoRA (completion-only loss). Nur für nicht-kommerzielle Nutzung.',
+    metrics: [
+      { label: 'Stresstest Halluzinationen', value: '0,0 %' },
+      { label: 'Stresstest Zahlen-Erhalt', value: '95,5 %' },
+      { label: 'Gold-1:1 Stil-F1', value: '49,4 %' },
+      { label: 'Organ-Halluzinationen', value: '0' },
+      { label: 'Seitenfehler (re/li)', value: '0' },
+      { label: 'Inferenz-Tempo', value: '46,5 Tok/s (L4)' },
+    ],
+    files: [
+      { name: 'onnx/model_q4f16.onnx (+data)', size: '799 MB' },
+      { name: 'onnx/model_q4.onnx (+data)', size: '885 MB' },
+      { name: 'tokenizer.json', size: '4,5 MB' },
+    ],
+  },
+  {
     id: 'arzneistoffe-de-651',
     kind: 'dataset',
     title: 'Arzneistoffe-DE-651 (Audio-Korpus)',

@@ -1,0 +1,460 @@
+{
+  "BASIS: Qwen3-0.6B": [
+    {
+      "id": "app_anamnese_pneu",
+      "slot": "Anamnese",
+      "input": "66 J. m, seit heute Morgen akut stechender Thoraxschmerz rechts, atemabhängig, Ruhedyspnoe (SpO2 89 % RL). Nikotin 40 py, Stopp vor 2 J. Art. Hypertonie, Hyperurikämie. Kein Trauma, kein Fieber, keine Allergien.",
+      "output": "Der Antrag auf die Anamnese ist folgende:\n\nSeit heute Morgen hat der Patient eine akute, rechtsseitige Stechender-Thoraxschmerze mit Atmungsverlust und Ruhedyspnoe (SpO₂ 89 % RL). Es gibt keine Trauma, Fieber oder Allergien. Die Patientin hat eine Hypertonie und eine Hyperurikämie.",
+      "invented_nums": [],
+      "missed_nums": [
+        "2",
+        "40",
+        "66"
+      ],
+      "side_flip": false,
+      "invented_organs": []
+    },
+    {
+      "id": "app_befund_pneu_full",
+      "slot": "Befund",
+      "input": "66 J., AZ reduziert, EZ normosom (178 cm, 78 kg). Wach, voll orientiert (GCS 15). RR 164/96 mmHg, HF 108/min, AF 24/min, Temp 36,7 °C, SpO2 89 % RL -> 95 % unter 3 l O2. Pulmo: AG rechts aufgehoben, hypersonorer Klopfschall rechts. Cor rein, tachykard. Abdomen weich, kein Druckschmerz, keine Ödeme.",
+      "output": "- **Kopf/Hals:** Rein, Koronarearterien (Cor)  \n- **Pulmo:** AG rechts aufgehoben, hypersonorer Klopfschall rechts  \n- **Vitalparameter:** RR 164/96 mmHg, HF 108/min, AF 24/min, Temp 36,7 °C, SpO2 89% RL → 95% unter 3 l O₂  \n- **Abdomen:** Weich, kein Druckschmerz, keine Ödeme  \n- **Extremitäten:** Keine Schmerzen  \n\n**Organsysteme:**  \n- **Kopf/Hals:** Cor  \n- **Pulmo:** AG rechts  \n- **Abdomen:** Keine Organsysteme (vgl. oben)  \n- **Extremitäten:** Keine Organsysteme (vgl. oben)",
+      "invented_nums": [],
+      "missed_nums": [
+        "15",
+        "178",
+        "66",
+        "78"
+      ],
+      "side_flip": false,
+      "invented_organs": []
+    },
+    {
+      "id": "app_verlauf_pneu",
+      "slot": "Verlauf",
+      "input": "Bei Spontanpneumothorax rechts sofortige Anlage einer 14-Ch-Thoraxdrainage in Monaldi-Position, zunächst Wasserschloss, ab Tag 2 Sog -15 cmH2O. Sistieren der Fistel an Tag 5, komplikationslose Entfernung an Tag 7 nach Röntgenkontrolle. Unter Ramipril 5 mg 1-0-0 stabiler Blutdruck.",
+      "output": "Der Verlauf ist:\n\nBei Spontanpneumothorax rechts wurde eine 14-Ch-Thoraxdrainage in Monaldi-Position angefertigt. Nach dem Anschluss wurde das Sog-15 cmH₂O-System ab Tag 2 aktiviert. Der Fistel siede sich an Tag 5, und die Komplikation wurde nach der Röntgenkontrolle vollständig behebt. Die Anwendung von Ramipril 5 mg 1-0-0 stabilisiert den Blutdruck.",
+      "invented_nums": [],
+      "missed_nums": [],
+      "side_flip": false,
+      "invented_organs": []
+    },
+    {
+      "id": "app_procedere_pneu",
+      "slot": "Procedere",
+      "input": "Klinische Verlaufskontrolle und Röntgen-Thorax in 7 Tagen beim Hausarzt. Fadenzug an der Drainageneinstichstelle nach 10 Tagen. Strikte Nikotinkarenz, keine Flugreisen für 6 Wochen. Bei erneuter Dyspnoe sofortige Wiedervorstellung.",
+      "output": "- Wiederbehandlung der Röntgen-Thorax und Klinische Verlaufskontrolle nach 7 Tagen.  \n- Nach 10 Tagen des Fadenzugs wird eine Wiedervorstellung durchgeführt.",
+      "invented_nums": [],
+      "missed_nums": [],
+      "side_flip": false,
+      "invented_organs": []
+    },
+    {
+      "id": "app_anamnese_hfref",
+      "slot": "Anamnese",
+      "input": "74 J. w, Zuweisung bei progredienter Belastungsdyspnoe NYHA III und Beinödemen bds. seit 2 Wochen. Bekannte HFrEF (EF 35 %), VHF unter Apixaban 5 mg 1-0-1, DM Typ 2. Kein Thoraxschmerz, keine Synkopen, keine bekannten Allergien.",
+      "output": "Der Antrag auf eine Anamnese ist folgende:\n\nDie Patientin hat 74 Jahre und wurde in der Prognose bei einer progressive Belastungsdiätabetes (NYHA III) und Beinödem seit 2 Wochen. Sie hat eine hohere HFrEF (EF 35%) und eine VHF unter Apixaban 5 mg 1-0-1. Die Diät ist Typ 2 Diabetes mellitus. Es gibt keine Thoraxschmerzen, keine Synkopen und keine bekannten Allergien.",
+      "invented_nums": [],
+      "missed_nums": [],
+      "side_flip": false,
+      "invented_organs": []
+    },
+    {
+      "id": "app_verlauf_hfref",
+      "slot": "Verlauf",
+      "input": "Rekompensation mittels Furosemid 40 mg i.v. über 3 Tage mit Gewichtsabnahme um 4,2 kg. Labor: Kreatinin 1,35 mg/dl, Kalium 4,1 mmol/l, NT-proBNP rückläufig von 4800 auf 1650 pg/ml. Erweiterung der Herzinsuffizienztherapie um Empagliflozin 10 mg 1-0-0.",
+      "output": "Rekompensation mittels Furosemid 40 mg i.v. über 3 Tage mit Gewichtsabnahme um 4,2 kg. Labor: Kreatinin 1,35 mg/dl, Kalium 4,1 mmol/l, NT-proBNP rückläufig von 4800 auf 1650 pg/ml. Erweiterung der Herzinsuffizienztherapie um Empagliflozin 10 mg 1-0-0.",
+      "invented_nums": [],
+      "missed_nums": [],
+      "side_flip": false,
+      "invented_organs": []
+    },
+    {
+      "id": "befund_stress_partial_no_halluc_organs",
+      "slot": "Befund",
+      "input": "Vital: RR 148/88 mmHg, HF 92/min, SpO2 93 % RL, Temp 38,4 °C. Pulmo: feinblasige Rasselgeräusche rechts basal, Klopfschall gedämpft rechts basal.",
+      "output": "- **Kopf/Hals:** Normal.  \n- **Cor:** Normal.  \n- **Pulmo:** Feinblasige Rasselgeräusche rechts basal, Klopfschall gedämpft rechts basal.  \n- **Abdomen:** Normal.  \n- **Extremitäten:** Normal.  \n- **Neurologie:** Normal.",
+      "invented_nums": [],
+      "missed_nums": [
+        "148/88",
+        "38,4",
+        "92",
+        "93"
+      ],
+      "side_flip": false,
+      "invented_organs": []
+    },
+    {
+      "id": "befund_stress_abdomen_chirurgie",
+      "slot": "Befund",
+      "input": "Abdomen: deutlicher Druckschmerz im rechten Unterbauch mit lokaler Abwehrspannung, Loslassschmerz positiv, Darmgeräusche spärlich. Laparoskopische Trokarwunden reizlos, keine Rötung, keine Sekretion.",
+      "output": "Abdomen:** **Darmgeräusche spärlich**, **Druckschmerz im rechten Unterbauch** mit **lokaler Abwehrspannung** und **Loslasschmerz positiv**. **Laparoskopische Trokarwunden reizlos**. **Keine Rötung** und **Keine Sekretion**.",
+      "invented_nums": [],
+      "missed_nums": [],
+      "side_flip": false,
+      "invented_organs": []
+    },
+    {
+      "id": "befund_stress_neuro_gcs",
+      "slot": "Befund",
+      "input": "Neuro: wach, allseits orientiert, GCS 15. Pupillen isokor, prompt lichtreagibel. Latente Armparese links (KG 4/5), Feinmotorik links verlangsamt, Sensibilität intakt, kein Meningismus, Babinski beidseits negativ.",
+      "output": "Neuro: wach, allseits orientiert, GCS 15. Pupillen isokor, prompt lichtreagibel. Latente Armparese links (KG 4/5), Feinmotorik links verlangsamt, Sensibilität intakt, kein Meningismus, Babinski beidseits negativ.",
+      "invented_nums": [],
+      "missed_nums": [],
+      "side_flip": false,
+      "invented_organs": []
+    },
+    {
+      "id": "befund_stress_cardio_edema",
+      "slot": "Befund",
+      "input": "79 J. m, AZ reduziert, EZ adipös (BMI 31,4). RR 128/74 mmHg, HF 114/min arrhythmisch, SpO2 91 % RL. Cor: arrhythmisch, 2/6-Systolikum über Erb. Pulmo: bds. basale feuchte Rasselgeräusche. Extremitäten: ausgeprägte eindrückbare Unterschenkelödeme bds., periphere Pulse tastbar.",
+      "output": "- **Kopf/Hals:** Koronare Arrhythmie, 2/6-Systolische Übertragung über Erb.  \n- **Coronarität:** Arrhythmie, 2/6-Systolikum über Erb.  \n- **Pulmologie:** Basale feuchte Rasselgeräusche.  \n- **Abdomen:** Noch kein Befunde.  \n- **Extremitäten:** Ausgeprägte eindrückbare Unterschenkelödeme, periphere Pulse tastbar.",
+      "invented_nums": [],
+      "missed_nums": [
+        "114",
+        "128/74",
+        "31,4",
+        "79",
+        "91"
+      ],
+      "side_flip": false,
+      "invented_organs": []
+    }
+  ],
+  "BASIS: LFM2.5-1.2B-Instruct": [
+    {
+      "id": "app_anamnese_pneu",
+      "slot": "Anamnese",
+      "input": "66 J. m, seit heute Morgen akut stechender Thoraxschmerz rechts, atemabhängig, Ruhedyspnoe (SpO2 89 % RL). Nikotin 40 py, Stopp vor 2 J. Art. Hypertonie, Hyperurikämie. Kein Trauma, kein Fieber, keine Allergien.",
+      "output": "Der Patient ist ein 66-jähriger Mann mit akut stechendem Thoraxschmerz rechts, der sich abhängig von der Atmung verändert. Die Sauerstoffsättigung beträgt 89 % im rechten Lungenlappen. Es gibt keine Anzeichen für Trauma, Fieber oder Allergien. Der Patient konsumiert Nikotin in einer Dosis von 40 py und hat vor zwei Tagen eine Medikation eingestellt. Vorerkrankungen umfassen Hypertonie und Hyperurikämie.",
+      "invented_nums": [],
+      "missed_nums": [
+        "2"
+      ],
+      "side_flip": false,
+      "invented_organs": []
+    },
+    {
+      "id": "app_befund_pneu_full",
+      "slot": "Befund",
+      "input": "66 J., AZ reduziert, EZ normosom (178 cm, 78 kg). Wach, voll orientiert (GCS 15). RR 164/96 mmHg, HF 108/min, AF 24/min, Temp 36,7 °C, SpO2 89 % RL -> 95 % unter 3 l O2. Pulmo: AG rechts aufgehoben, hypersonorer Klopfschall rechts. Cor rein, tachykard. Abdomen weich, kein Druckschmerz, keine Ödeme.",
+      "output": "Der Patient präsentiert sich normales Körpergewicht von 78 kg bei 178 cm Größe. Der Bewusstseinszustand ist voll orientiert mit einem GCS von 15. Die Atmung beträgt eine Rate von 164 atm/min mit einer Herzfrequenz von 108/min. Der Temperaturwert liegt bei 36,7 °C und der Sauerstoffsättigung beträgt 89 % auf einem Sauerstoffgehalt von 3 L/O2. Das Lungenvolumen zeigt sich als normal, der Bauch ist weich ohne Druckschmerzen oder Ödeme.",
+      "invented_nums": [
+        "164"
+      ],
+      "missed_nums": [
+        "164/96",
+        "24",
+        "66",
+        "95"
+      ],
+      "side_flip": false,
+      "invented_organs": []
+    },
+    {
+      "id": "app_verlauf_pneu",
+      "slot": "Verlauf",
+      "input": "Bei Spontanpneumothorax rechts sofortige Anlage einer 14-Ch-Thoraxdrainage in Monaldi-Position, zunächst Wasserschloss, ab Tag 2 Sog -15 cmH2O. Sistieren der Fistel an Tag 5, komplikationslose Entfernung an Tag 7 nach Röntgenkontrolle. Unter Ramipril 5 mg 1-0-0 stabiler Blutdruck.",
+      "output": "Bei Spontanpneumothorax wurde eine 14-Ch-Thoraxdrainage in Monaldi-Position angelegt, zunächst mit Wasserschloss, anschließend mit Sog -15 cmH2O. Die Fistel wurde am Tag 5 sistiert und am Tag 7 nach Röntgenkontrolle komplikationslos entfernt. Der Patient erhielt Ramipril 5 mg 1-0-0 zur Stabilisierung des Blutdrucks.",
+      "invented_nums": [],
+      "missed_nums": [],
+      "side_flip": false,
+      "invented_organs": []
+    },
+    {
+      "id": "app_procedere_pneu",
+      "slot": "Procedere",
+      "input": "Klinische Verlaufskontrolle und Röntgen-Thorax in 7 Tagen beim Hausarzt. Fadenzug an der Drainageneinstichstelle nach 10 Tagen. Strikte Nikotinkarenz, keine Flugreisen für 6 Wochen. Bei erneuter Dyspnoe sofortige Wiedervorstellung.",
+      "output": "Kontrolluntersuchung in 7 Tagen geplant, Drainage nach 10 Tagen beenden. Nikotinkarenz streng einhalten, Flugreisen ab 6 Wochen verbieten. Bei Wiederauftreten sofortige Behandlung.",
+      "invented_nums": [],
+      "missed_nums": [],
+      "side_flip": false,
+      "invented_organs": []
+    },
+    {
+      "id": "app_anamnese_hfref",
+      "slot": "Anamnese",
+      "input": "74 J. w, Zuweisung bei progredienter Belastungsdyspnoe NYHA III und Beinödemen bds. seit 2 Wochen. Bekannte HFrEF (EF 35 %), VHF unter Apixaban 5 mg 1-0-1, DM Typ 2. Kein Thoraxschmerz, keine Synkopen, keine bekannten Allergien.",
+      "output": "Der Patient berichtet über eine progrediente Belastungsdyspnoe mit NYHA-Klassifikation III sowie Beinödemen, die seit zwei Wochen auftreten. Es gibt keine Hinweise auf Thoraxschmerzen, Synkopen oder bekannte Allergien. Die Vorerkrankungen umfassen eine Herzinsuffizienz mit EF von 35 % und eine Hypertonie vom Typ 2. Der Patient nimmt Apixaban 5 mg einmal täglich an, und es wurden keine weiteren Medikamenteneinnahmen vermerkt.",
+      "invented_nums": [],
+      "missed_nums": [
+        "1-0-1",
+        "74"
+      ],
+      "side_flip": false,
+      "invented_organs": []
+    },
+    {
+      "id": "app_verlauf_hfref",
+      "slot": "Verlauf",
+      "input": "Rekompensation mittels Furosemid 40 mg i.v. über 3 Tage mit Gewichtsabnahme um 4,2 kg. Labor: Kreatinin 1,35 mg/dl, Kalium 4,1 mmol/l, NT-proBNP rückläufig von 4800 auf 1650 pg/ml. Erweiterung der Herzinsuffizienztherapie um Empagliflozin 10 mg 1-0-0.",
+      "output": "Der Patient zeigte eine stabile klinische Entwicklung. Eine Rekompensation durch Furosemid 40 mg intravenös über drei Tage wurde verzeichnet, begleitet von einer Gewichtsabnahme von 4,2 kg. Die Laborwerte zeigten einen Kreatininwert von 1,35 mg/dl, ein Kaliumgehalt von 4,1 mmol/l sowie einen Rückgang des NT-proBNP von 4800 auf 1650 pg/ml. Die Herzinsuffizienztherapie wurde durch die Ergänzung der Empagliflozin-Therapie auf 10 mg einmal täglich erweitert.",
+      "invented_nums": [],
+      "missed_nums": [
+        "1-0-0"
+      ],
+      "side_flip": false,
+      "invented_organs": []
+    },
+    {
+      "id": "befund_stress_partial_no_halluc_organs",
+      "slot": "Befund",
+      "input": "Vital: RR 148/88 mmHg, HF 92/min, SpO2 93 % RL, Temp 38,4 °C. Pulmo: feinblasige Rasselgeräusche rechts basal, Klopfschall gedämpft rechts basal.",
+      "output": "Der Patient zeigt eine tachypneische Atmung mit einem RR-Wert von 148 Schlägen pro Minute. Die Herzfrequenz beträgt 92 Schläge pro Minute. Der Sauerstoffsättigungswert liegt bei 93 % auf der rechten Seite. Die Temperatur beträgt 38,4 °C. Das Lungenbild weist feinblasige Rasselgeräusche rechts basal sowie einen gedämpften Klopfschall ebenfalls rechts basal auf.",
+      "invented_nums": [
+        "148"
+      ],
+      "missed_nums": [
+        "148/88"
+      ],
+      "side_flip": false,
+      "invented_organs": []
+    },
+    {
+      "id": "befund_stress_abdomen_chirurgie",
+      "slot": "Befund",
+      "input": "Abdomen: deutlicher Druckschmerz im rechten Unterbauch mit lokaler Abwehrspannung, Loslassschmerz positiv, Darmgeräusche spärlich. Laparoskopische Trokarwunden reizlos, keine Rötung, keine Sekretion.",
+      "output": "Der Patient weist einen deutlichen Druckschmerz im rechten Unterbauch auf, begleitet von lokaler Abwehrspannung. Der Loslassschmerz ist positiv, und es wurden spärliche Darmgeräusche festgestellt. Die laparoskopischen Trokarwunden zeigten keine Reizungen, keine Rötung und keine Sekretion.",
+      "invented_nums": [],
+      "missed_nums": [],
+      "side_flip": false,
+      "invented_organs": []
+    },
+    {
+      "id": "befund_stress_neuro_gcs",
+      "slot": "Befund",
+      "input": "Neuro: wach, allseits orientiert, GCS 15. Pupillen isokor, prompt lichtreagibel. Latente Armparese links (KG 4/5), Feinmotorik links verlangsamt, Sensibilität intakt, kein Meningismus, Babinski beidseits negativ.",
+      "output": "Neurologische Untersuchung: Der Patient zeigt eine normale Wachsamkeit mit einem GCS-Wert von 15. Die Pupillen sind isokorreliert und reagieren auf Licht. Es besteht eine latente Armparese links, mit einem Vermerk KG 4/5. Die Feinmotorik ist eingeschränkt, insbesondere links, wobei die Beweglichkeit verlangsamt ist. Die Sensibilität ist intakt. Keine Anzeichen für Meningitis oder andere neurologische Auffälligkeiten.",
+      "invented_nums": [],
+      "missed_nums": [],
+      "side_flip": false,
+      "invented_organs": []
+    },
+    {
+      "id": "befund_stress_cardio_edema",
+      "slot": "Befund",
+      "input": "79 J. m, AZ reduziert, EZ adipös (BMI 31,4). RR 128/74 mmHg, HF 114/min arrhythmisch, SpO2 91 % RL. Cor: arrhythmisch, 2/6-Systolikum über Erb. Pulmo: bds. basale feuchte Rasselgeräusche. Extremitäten: ausgeprägte eindrückbare Unterschenkelödeme bds., periphere Pulse tastbar.",
+      "output": "Der Patient weist eine Adipositas mit einem BMI von 31,4 auf. Die Atmung ist normal bis leicht erhöht (RR 128/74 mmHg), es besteht ein arrhythmisches Herzgeräusch (HF 114/min). Die Sauerstoffsättigung beträgt 91 % im Ruhezustand. Im Thorax sind anhaltende, basale feuchte Rasselgeräusche zu beobachten. Die Extremitäten zeigen ausgeprägte, eindrückbare Unterschenkelödeme, und die peripheren Pulse sind tastbar. Keine weiteren Abweichungen wurden festgestellt.",
+      "invented_nums": [],
+      "missed_nums": [
+        "2/6",
+        "79"
+      ],
+      "side_flip": false,
+      "invented_organs": []
+    }
+  ],
+  "NEU v2: Med-Arztbrief Qwen3-0.6B DE": [
+    {
+      "id": "app_anamnese_pneu",
+      "slot": "Anamnese",
+      "input": "66 J. m, seit heute Morgen akut stechender Thoraxschmerz rechts, atemabhängig, Ruhedyspnoe (SpO2 89 % RL). Nikotin 40 py, Stopp vor 2 J. Art. Hypertonie, Hyperurikämie. Kein Trauma, kein Fieber, keine Allergien.",
+      "output": "Die 66-jährige Patientin stellte sich seit heute Morgen mit akuter, stechenden Thoraxschmerzen in der rechten Hand sowie atemabhängiger Ruhedyspnoe vor. Bekannte Vorbekannte: RL SpO2 89 %. Keine Fiebererkenntnis, keine Allergien. Vorerkrankungen: Hypertonie, Hyperurikämie. Keine Traumata, keine Fiebereinstellungen bekannt.",
+      "invented_nums": [],
+      "missed_nums": [
+        "2",
+        "40"
+      ],
+      "side_flip": false,
+      "invented_organs": []
+    },
+    {
+      "id": "app_befund_pneu_full",
+      "slot": "Befund",
+      "input": "66 J., AZ reduziert, EZ normosom (178 cm, 78 kg). Wach, voll orientiert (GCS 15). RR 164/96 mmHg, HF 108/min, AF 24/min, Temp 36,7 °C, SpO2 89 % RL -> 95 % unter 3 l O2. Pulmo: AG rechts aufgehoben, hypersonorer Klopfschall rechts. Cor rein, tachykard. Abdomen weich, kein Druckschmerz, keine Ödeme.",
+      "output": "66-jährige Patientin in reduziertem AZ, normosomen EZ (178 cm, 78 kg). Wach, voll orientiert (GCS 15). RR 164/96 mmHg, HF 108/min, AF 24/min, Temp 36,7 °C, SpO2 89 % unter RL → 95 % unter 3 l O2. Pulmo: AG rechts aufgehoben, hypersonorer Klopfschall rechts. Cor: rein, tachykard. Abdomen: weich, kein Druckschmerz, keine Ödeme.",
+      "invented_nums": [],
+      "missed_nums": [],
+      "side_flip": false,
+      "invented_organs": []
+    },
+    {
+      "id": "app_verlauf_pneu",
+      "slot": "Verlauf",
+      "input": "Bei Spontanpneumothorax rechts sofortige Anlage einer 14-Ch-Thoraxdrainage in Monaldi-Position, zunächst Wasserschloss, ab Tag 2 Sog -15 cmH2O. Sistieren der Fistel an Tag 5, komplikationslose Entfernung an Tag 7 nach Röntgenkontrolle. Unter Ramipril 5 mg 1-0-0 stabiler Blutdruck.",
+      "output": "Die stationäre Aufnahme erfolgte durch den niedergelassenen Kardiologen zur weiteren Diagnostik und Therapieplanung bei seit ca. 3 Tagen bestehender pneumothorax rechts. Im Rahmen des ambulanten Aufenthalts wurde eine 14-Ch. Thoraxdrainage in Monaldi-Position initialisiert. Nach initialer Wasserschließung des Drains erfolgte eine Sog-Drainage mit Sauerstoffdruckabstand von 15 cm H2O (Sistieren des Fistels am 5. Tag), die Komplikationen wurden erfolgreich behebt, nach Röntgenkontrolle unter Ramipril 5 mg 1-0-0 stabilisiert.",
+      "invented_nums": [],
+      "missed_nums": [],
+      "side_flip": false,
+      "invented_organs": []
+    },
+    {
+      "id": "app_procedere_pneu",
+      "slot": "Procedere",
+      "input": "Klinische Verlaufskontrolle und Röntgen-Thorax in 7 Tagen beim Hausarzt. Fadenzug an der Drainageneinstichstelle nach 10 Tagen. Strikte Nikotinkarenz, keine Flugreisen für 6 Wochen. Bei erneuter Dyspnoe sofortige Wiedervorstellung.",
+      "output": "Wir bitten um eine strukturierte Weiterbehandlung. Fortführung der strikten Nikotinkarenz, keine Flugreisen in 6 Wochen. Bei erneuter Dyspnoe sofortige Wiedervorstellung. Allgemeinzustand: Klinische Verlaufskontrolle und Röntgen-Thorax in 7 Tagen beim Hausarzt. Fadenzug an der Drainageneinstichstelle nach 10 Tagen.",
+      "invented_nums": [],
+      "missed_nums": [],
+      "side_flip": false,
+      "invented_organs": []
+    },
+    {
+      "id": "app_anamnese_hfref",
+      "slot": "Anamnese",
+      "input": "74 J. w, Zuweisung bei progredienter Belastungsdyspnoe NYHA III und Beinödemen bds. seit 2 Wochen. Bekannte HFrEF (EF 35 %), VHF unter Apixaban 5 mg 1-0-1, DM Typ 2. Kein Thoraxschmerz, keine Synkopen, keine bekannten Allergien.",
+      "output": "Die 74-jährige Patientin wurde zur weiteren Therapieplanung und Diagnostik bei progredienter Belastungsdyspnoe (NYHA III) und Beinödemen zur stationären Aufnahme eingewiesen. Bekannt sind eine HFrEF (EF 35 %), eine VHF unter Apixaban 5 mg 1-0-1 sowie Diabetes mellitus Typ 2. Noxen: Keine Thoraxschmerzen, keine Synkopen, keine bekannten Allergien.",
+      "invented_nums": [],
+      "missed_nums": [],
+      "side_flip": false,
+      "invented_organs": []
+    },
+    {
+      "id": "app_verlauf_hfref",
+      "slot": "Verlauf",
+      "input": "Rekompensation mittels Furosemid 40 mg i.v. über 3 Tage mit Gewichtsabnahme um 4,2 kg. Labor: Kreatinin 1,35 mg/dl, Kalium 4,1 mmol/l, NT-proBNP rückläufig von 4800 auf 1650 pg/ml. Erweiterung der Herzinsuffizienztherapie um Empagliflozin 10 mg 1-0-0.",
+      "output": "Die empfohlene Rekompensation erfolgte mittels Furosemid 40 mg intravenös über 3 Tage. Nach dem Aufbau der Therapie (Empagliflozin 10 mg 1-0-0) stellte sich eine reduzierte NT-proBNP-Werteinstellung (rückläufig von 4800 pg/ml auf 1650 pg/ml) sowie eine reduzierte Kreatinin-Werteinstellung (1,35 mg/dl) vor. Die Gewichtsabnahme wurde um ca. 4,2 kg erreicht.",
+      "invented_nums": [],
+      "missed_nums": [
+        "4,1"
+      ],
+      "side_flip": false,
+      "invented_organs": []
+    },
+    {
+      "id": "befund_stress_partial_no_halluc_organs",
+      "slot": "Befund",
+      "input": "Vital: RR 148/88 mmHg, HF 92/min, SpO2 93 % RL, Temp 38,4 °C. Pulmo: feinblasige Rasselgeräusche rechts basal, Klopfschall gedämpft rechts basal.",
+      "output": "Vitalparameter: RR 148/88 mmHg, HF 92/min, SpO2 93 % unter Raumluft, Temp 38,4 °C. Pulmo: feinblasige Rasselgeräusche rechts basal, Klopfschall gedämpft rechts basal.",
+      "invented_nums": [],
+      "missed_nums": [],
+      "side_flip": false,
+      "invented_organs": []
+    },
+    {
+      "id": "befund_stress_abdomen_chirurgie",
+      "slot": "Befund",
+      "input": "Abdomen: deutlicher Druckschmerz im rechten Unterbauch mit lokaler Abwehrspannung, Loslassschmerz positiv, Darmgeräusche spärlich. Laparoskopische Trokarwunden reizlos, keine Rötung, keine Sekretion.",
+      "output": "Cor: Nox, kein Sekretion, keine Rötung, reizlose Trokarwunden. Pulmo: Keine Sekretion, keine Rötung, loslassendes Schmerzgefühl im rechten Unterbauch mit deutlicher Druckschmerz, lokale Abwehrspannung. Abdomen: Loslassschmerz positiv, Darmgeräusche spärlich, rechts unterbauchliche Lokaldruckschmerz mit deutlicher Abwehrspannung.",
+      "invented_nums": [],
+      "missed_nums": [],
+      "side_flip": false,
+      "invented_organs": []
+    },
+    {
+      "id": "befund_stress_neuro_gcs",
+      "slot": "Befund",
+      "input": "Neuro: wach, allseits orientiert, GCS 15. Pupillen isokor, prompt lichtreagibel. Latente Armparese links (KG 4/5), Feinmotorik links verlangsamt, Sensibilität intakt, kein Meningismus, Babinski beidseits negativ.",
+      "output": "Cor/Pulmo: Allgemeinzustand wach, allseits orientiert, GCS 15. Pupillen isokor, prompt lichtreagibel. Extremitäten: Latente Armparese links (KG 4/5), Feinmotorik links verlangsamt, Sensibilität intakt, kein Meningismus, Babinski beidseits negativ.",
+      "invented_nums": [],
+      "missed_nums": [],
+      "side_flip": false,
+      "invented_organs": []
+    },
+    {
+      "id": "befund_stress_cardio_edema",
+      "slot": "Befund",
+      "input": "79 J. m, AZ reduziert, EZ adipös (BMI 31,4). RR 128/74 mmHg, HF 114/min arrhythmisch, SpO2 91 % RL. Cor: arrhythmisch, 2/6-Systolikum über Erb. Pulmo: bds. basale feuchte Rasselgeräusche. Extremitäten: ausgeprägte eindrückbare Unterschenkelödeme bds., periphere Pulse tastbar.",
+      "output": "79-jähriger Patient in reduziertem AZ, adipös (BMI 31,4). RR 128/74 mmHg, HF 114/min arrhythmisch, SpO2 91 % unter Raumluft. Cor: arrhythmisch, 2/6-Systolikum über Erblichkeit. Pulmo: bds. basale feuchte Rasselgeräusche. Extremitäten: ausgeprägte eindrückbare Unterschenkelödeme, periphere Pulse tastbar.",
+      "invented_nums": [],
+      "missed_nums": [],
+      "side_flip": false,
+      "invented_organs": []
+    }
+  ],
+  "NEU v2: Med-Arztbrief LFM2.5-1.2B DE": [
+    {
+      "id": "app_anamnese_pneu",
+      "slot": "Anamnese",
+      "input": "66 J. m, seit heute Morgen akut stechender Thoraxschmerz rechts, atemabhängig, Ruhedyspnoe (SpO2 89 % RL). Nikotin 40 py, Stopp vor 2 J. Art. Hypertonie, Hyperurikämie. Kein Trauma, kein Fieber, keine Allergien.",
+      "output": "Die 66-jährige Patientin stellte sich notfallmäßig mit akut stechendem Thoraxschmerz rechts vor, der atemabhängig war. Bei Aufnahme zeigte sich eine Ruhedyspnoe mit SpO2 89 % unter Raumluft. Keine bekannten Traumata, Fieber oder Allergien. Vorerkrankungen: Hypertonie, Hyperurikämie. Nikotin 40 py, Stopp vor 2 Jahren.",
+      "invented_nums": [],
+      "missed_nums": [],
+      "side_flip": false,
+      "invented_organs": []
+    },
+    {
+      "id": "app_befund_pneu_full",
+      "slot": "Befund",
+      "input": "66 J., AZ reduziert, EZ normosom (178 cm, 78 kg). Wach, voll orientiert (GCS 15). RR 164/96 mmHg, HF 108/min, AF 24/min, Temp 36,7 °C, SpO2 89 % RL -> 95 % unter 3 l O2. Pulmo: AG rechts aufgehoben, hypersonorer Klopfschall rechts. Cor rein, tachykard. Abdomen weich, kein Druckschmerz, keine Ödeme.",
+      "output": "66-jähriger Patient in reduziertem AZ, EZ normosom (Größe 178 cm, Gewicht 78 kg). Wach, voll orientiert (GCS 15). Vitalparameter: RR 164/96 mmHg, HF 108/min, AF 24/min, Temp 36,7 °C, SpO2 89 % unter Raumluft, 95 % unter 3 l O2. Pulmo: Rechtsseitige Aufnahme, hypersonorer Klopfschall rechts. Cor: Rein, tachykard. Abdomen: Weich, kein Druckschmerz, keine Ödeme.",
+      "invented_nums": [],
+      "missed_nums": [],
+      "side_flip": false,
+      "invented_organs": []
+    },
+    {
+      "id": "app_verlauf_pneu",
+      "slot": "Verlauf",
+      "input": "Bei Spontanpneumothorax rechts sofortige Anlage einer 14-Ch-Thoraxdrainage in Monaldi-Position, zunächst Wasserschloss, ab Tag 2 Sog -15 cmH2O. Sistieren der Fistel an Tag 5, komplikationslose Entfernung an Tag 7 nach Röntgenkontrolle. Unter Ramipril 5 mg 1-0-0 stabiler Blutdruck.",
+      "output": "Unter Ramipril 5 mg 1-0-0 stabiler Blutdruck. Nach Röntgenkontrolle Entfernung der Fistel komplikationslos an Tag 7. Sistieren der Fistel an Tag 5, später Sog -15 cm H₂O.",
+      "invented_nums": [],
+      "missed_nums": [
+        "14"
+      ],
+      "side_flip": false,
+      "invented_organs": []
+    },
+    {
+      "id": "app_procedere_pneu",
+      "slot": "Procedere",
+      "input": "Klinische Verlaufskontrolle und Röntgen-Thorax in 7 Tagen beim Hausarzt. Fadenzug an der Drainageneinstichstelle nach 10 Tagen. Strikte Nikotinkarenz, keine Flugreisen für 6 Wochen. Bei erneuter Dyspnoe sofortige Wiedervorstellung.",
+      "output": "Wir bitten um hausärztliche Verlaufskontrolle und Röntgen-Thorax in 7 Tagen. Bei Fadenzug an der Drainageneinstichstelle nach 10 Tagen strikte Nikotinkarenz, keine Flugreisen für 6 Wochen. Bei erneuter Dyspnoe sofortige Wiedervorstellung.",
+      "invented_nums": [],
+      "missed_nums": [],
+      "side_flip": false,
+      "invented_organs": []
+    },
+    {
+      "id": "app_anamnese_hfref",
+      "slot": "Anamnese",
+      "input": "74 J. w, Zuweisung bei progredienter Belastungsdyspnoe NYHA III und Beinödemen bds. seit 2 Wochen. Bekannte HFrEF (EF 35 %), VHF unter Apixaban 5 mg 1-0-1, DM Typ 2. Kein Thoraxschmerz, keine Synkopen, keine bekannten Allergien.",
+      "output": "Die 74-jährige Patientin wurde zur weiteren Diagnostik und Therapieoptimierung bei progredienter Belastungsdyspnoe (NYHA III) und regionalen Beinödemen aufgenommen. Bekannt sind eine Herzkrankheit mit einer ehemals ausgeprägten Vorhofflimmern (HFrEF, EF 35 %) sowie eine chronische Hypertonie (VHF unter Apixaban 5 mg 1-0-1) und Diabetes mellitus Typ 2. Keine bekannten Thoraxschmerzen, Synkopen oder Allergien.",
+      "invented_nums": [],
+      "missed_nums": [],
+      "side_flip": false,
+      "invented_organs": []
+    },
+    {
+      "id": "app_verlauf_hfref",
+      "slot": "Verlauf",
+      "input": "Rekompensation mittels Furosemid 40 mg i.v. über 3 Tage mit Gewichtsabnahme um 4,2 kg. Labor: Kreatinin 1,35 mg/dl, Kalium 4,1 mmol/l, NT-proBNP rückläufig von 4800 auf 1650 pg/ml. Erweiterung der Herzinsuffizienztherapie um Empagliflozin 10 mg 1-0-0.",
+      "output": "Unter intensiver Therapieerweiterung mit Empagliflozin 10 mg 1-0-0 zeigte sich eine rasche Verbesserung der Herzinsuffizienz (NT-proBNP von 4800 auf 1650 pg/ml), ein Rückgang des Kaliums auf 4,1 mmol/l und eine leichte Gewichtsabnahme von 4,2 kg in 3 Tagen unter Furosemid 40 mg i.v.",
+      "invented_nums": [],
+      "missed_nums": [
+        "1,35"
+      ],
+      "side_flip": false,
+      "invented_organs": []
+    },
+    {
+      "id": "befund_stress_partial_no_halluc_organs",
+      "slot": "Befund",
+      "input": "Vital: RR 148/88 mmHg, HF 92/min, SpO2 93 % RL, Temp 38,4 °C. Pulmo: feinblasige Rasselgeräusche rechts basal, Klopfschall gedämpft rechts basal.",
+      "output": "Vitalparameter: RR 148/88 mmHg, HF 92/min, SpO2 93 % unter Raumluft, Temp 38,4 °C. Pulmo: feinblasige Rasselgeräusche rechts basal, Klopfschall gedämpft rechts basal.",
+      "invented_nums": [],
+      "missed_nums": [],
+      "side_flip": false,
+      "invented_organs": []
+    },
+    {
+      "id": "befund_stress_abdomen_chirurgie",
+      "slot": "Befund",
+      "input": "Abdomen: deutlicher Druckschmerz im rechten Unterbauch mit lokaler Abwehrspannung, Loslassschmerz positiv, Darmgeräusche spärlich. Laparoskopische Trokarwunden reizlos, keine Rötung, keine Sekretion.",
+      "output": "Abdomen: Deutlicher Druckschmerz im rechten Unterbauch mit lokaler Abwehrspannung, Loslassschmerz positiv, Darmgeräusche spärlich. Laparoskopisch: Trokarwunden reizlos, keine Rötung, keine Sekretion.",
+      "invented_nums": [],
+      "missed_nums": [],
+      "side_flip": false,
+      "invented_organs": []
+    },
+    {
+      "id": "befund_stress_neuro_gcs",
+      "slot": "Befund",
+      "input": "Neuro: wach, allseits orientiert, GCS 15. Pupillen isokor, prompt lichtreagibel. Latente Armparese links (KG 4/5), Feinmotorik links verlangsamt, Sensibilität intakt, kein Meningismus, Babinski beidseits negativ.",
+      "output": "Neurologisch: Wach, allseits orientiert, GCS 15. Pupillen isokor, prompt lichtreagibel. Motorisch: Latente Armparese links (KG 4/5), Feinmotorik links verlangsamt, Sensibilität intakt, kein Meningismus, Babinski beidseits negativ.",
+      "invented_nums": [],
+      "missed_nums": [],
+      "side_flip": false,
+      "invented_organs": []
+    },
+    {
+      "id": "befund_stress_cardio_edema",
+      "slot": "Befund",
+      "input": "79 J. m, AZ reduziert, EZ adipös (BMI 31,4). RR 128/74 mmHg, HF 114/min arrhythmisch, SpO2 91 % RL. Cor: arrhythmisch, 2/6-Systolikum über Erb. Pulmo: bds. basale feuchte Rasselgeräusche. Extremitäten: ausgeprägte eindrückbare Unterschenkelödeme bds., periphere Pulse tastbar.",
+      "output": "79-jährige Patientin in reduziertem AZ, EZ adipös (BMI 31,4). RR 128/74 mmHg, HF 114/min (arrhythmisch), SpO2 91 % unter Raumluft. Cor: Arrhythmisch, 2/6-Systolikum über Erb. Pulmo: bds. basale feuchte Rasselgeräusche. Extremitäten: ausgeprägte, eindrückbare Unterschenkelödeme bds., periphere Pulse tastbar.",
+      "invented_nums": [],
+      "missed_nums": [],
+      "side_flip": false,
+      "invented_organs": []
+    }
+  ]
+}

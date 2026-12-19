@@ -273,6 +273,109 @@ export function MethodologyView() {
           Modelle und der Arzneistoff-Datensatz stehen unter <strong>CC-BY-NC-4.0</strong> (nicht-kommerziell).
         </p>
       </section>
+
+      <section className="card doc-section">
+        <h3>5. Arztbrief-Assistent, Mini-Befundomat &amp; Lokal-SLM</h3>
+        <p>
+          Der integrierte Arztbrief-Bereich kombiniert frei editierbare Klinik-Schablonen (
+          <code>[Platzhalter]</code>), einen deterministischen Mini-Befundomat (Innere Medizin,
+          Neurostatus inkl. GCS 3–15, Chirurgie/Wundstatus, Vitalparameter) und ein feingetuntes
+          Browser-SLM (<code>Med-Arztbrief LFM2.5 1.2B DE</code>, ONNX Q4/Q4F16 über{' '}
+          <code>@huggingface/transformers</code> v4).
+        </p>
+        <ul className="doc-list">
+          <li>
+            <strong>Section-by-Section Slot-Schleife:</strong> Das SLM verarbeitet jeden
+            Abschnitt (Anamnese, Befund, Verlauf, Procedere) isoliert mit frischem KV-Cache. Feste
+            Schablonentexte bleiben zu 100&nbsp;% unangetastet; Befundomat- und Medikationsblöcke
+            können wahlweise deterministisch geschützt werden.
+          </li>
+          <li>
+            <strong>1:1-Destillation &amp; Teilbefund-Training:</strong> Um Zahlenverlust und
+            Organ-Halluzinationen auszuschließen, wurden saubere deutsche Arztbrief-Abschnitte per
+            1:1-Reverse-Back-Translation mit bidirektionalem Fakten-Wächter (100&nbsp;% Zahlen- und
+            Negations-Deckung) sowie 226 Teilbefund-Slices (2–3 Organsysteme) aufbereitet und per
+            LoRA (<code>r=16</code>, <code>completion_only_loss</code>) ohne Catastrophic Forgetting
+            trainiert.
+          </li>
+          <li>
+            <strong>Deterministischer Fakten-Wächter (&lt;2&nbsp;ms):</strong> Prüft jede
+            SLM-Ausgabe sofort im Browser auf erfundene/fehlende Zahlen, Negationen, IMPP-651-Wirkstoffe,
+            Seitenverwechslungen (<code>rechts &harr; links</code>) und ungenannte Organ-Normalbefunde
+            inkl. automatischer 1-Pass-Reparatur und sicherem Original-Fallback.
+          </li>
+        </ul>
+
+        <h4 className="doc-subheading">SLM-Evaluation (Sauberer 1:1 Gold-Holdout &amp; 10 Klinik-/Befund-Stresstests)</h4>
+        <div className="table-scroll">
+          <table className="data-table">
+            <thead>
+              <tr>
+                <th>Arztbrief-SLM</th>
+                <th>Größe (Q4)</th>
+                <th>Gold Zahlen-Erhalt</th>
+                <th>Gold Stil-F1</th>
+                <th>Stress Halluz.</th>
+                <th>Stress Zahlen</th>
+                <th>Organ-Halluz.</th>
+                <th>Seitenfehler</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr className="row-highlight">
+                <td>
+                  <strong>Med-Arztbrief LFM2.5 1.2B DE (v2 LoRA)</strong>
+                </td>
+                <td className="mono">799 MB</td>
+                <td className="mono">
+                  <strong>84,5 %</strong>
+                </td>
+                <td className="mono">
+                  <strong>49,4 %</strong>
+                </td>
+                <td className="mono">
+                  <strong>0,0 %</strong>
+                </td>
+                <td className="mono">
+                  <strong>95,5 %</strong>
+                </td>
+                <td className="mono">0</td>
+                <td className="mono">0</td>
+              </tr>
+              <tr>
+                <td>Med-Arztbrief Qwen3 0.6B DE (v2 LoRA)</td>
+                <td className="mono">~480 MB</td>
+                <td className="mono">86,3 %</td>
+                <td className="mono">49,3 %</td>
+                <td className="mono">0,0 %</td>
+                <td className="mono">93,2 %</td>
+                <td className="mono">0</td>
+                <td className="mono">0</td>
+              </tr>
+              <tr className="row-muted">
+                <td>Basis: LFM2.5 1.2B Instruct (untrainiert)</td>
+                <td className="mono">725 MB</td>
+                <td className="mono">55,9 %</td>
+                <td className="mono">33,4 %</td>
+                <td className="mono">20,0 %</td>
+                <td className="mono">75,0 %</td>
+                <td className="mono">0</td>
+                <td className="mono">0</td>
+              </tr>
+              <tr className="row-muted">
+                <td>Basis: Qwen3 0.6B (untrainiert)</td>
+                <td className="mono">543 MB</td>
+                <td className="mono">44,1 %</td>
+                <td className="mono">31,7 %</td>
+                <td className="mono">0,0 %</td>
+                <td className="mono">63,6 %</td>
+                <td className="mono">0</td>
+                <td className="mono">0</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
     </div>
   );
 }

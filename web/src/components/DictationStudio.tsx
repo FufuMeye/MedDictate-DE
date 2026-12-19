@@ -12,6 +12,7 @@ import {
   AlertCircle,
   ChevronDown,
   ChevronUp,
+  FileText,
 } from 'lucide-react';
 import { decodeAudioFileTo16kMono, MicrophoneCapture } from '../audio/microphone';
 import { AdaptiveAudioSegmenter, type EmittedSegment } from '../audio/segmentation';
@@ -46,6 +47,7 @@ interface DictationStudioProps {
   onChangePostProcessOptions: (opts: PostProcessOptions) => void;
   hardware: HardwareReport | null;
   edgeStatus: EdgeLocalAvailabilityStatus | null;
+  onSendToLetter?: (text: string) => void;
 }
 
 interface ReviewItem {
@@ -67,6 +69,7 @@ export function DictationStudio({
   onChangePostProcessOptions,
   hardware,
   edgeStatus,
+  onSendToLetter,
 }: DictationStudioProps) {
   const managerRef = useRef<SttEngineManager | null>(null);
   const micRef = useRef<MicrophoneCapture | null>(null);
@@ -595,6 +598,16 @@ export function DictationStudio({
             >
               <Eye size={14} /> Rohtext
             </button>
+            {onSendToLetter && (
+              <button
+                className="btn btn-ghost"
+                onClick={() => onSendToLetter(displayFormatted)}
+                disabled={!displayFormatted}
+                title="Text in den Arztbrief-Tab übernehmen"
+              >
+                <FileText size={14} /> In Arztbrief
+              </button>
+            )}
             <button className="btn" onClick={() => void copyForKis()} disabled={!displayFormatted}>
               {copied ? <Check size={14} /> : <Copy size={14} />}
               {copied ? 'Kopiert' : 'Kopieren'}

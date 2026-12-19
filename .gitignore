@@ -14,6 +14,7 @@ venv/
 ml/outputs/
 ml/checkpoints/
 ml/data/
+ml/exports/
 
 # Large model weights, WASM binaries & audio recordings (models hosted on Hugging Face)
 web/public/models/

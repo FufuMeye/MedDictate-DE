@@ -1,0 +1,259 @@
+[
+  {
+    "label": "BASIS: Qwen3-0.6B",
+    "halluc_slots": "0/6",
+    "num_recall_pct": 96.4,
+    "neg_pres_pct": 77.8,
+    "samples": [
+      {
+        "slot": "Anamnese",
+        "input": "66 J. m, seit heute Morgen akut stechender Thoraxschmerz rechts, atemabhängig, Ruhedyspnoe (SpO2 89 % RL). Nikotin 40 py, Stopp vor 2 J. Art. Hypertonie, Hyperurikämie. Kein Trauma, kein Fieber, keine Allergien.",
+        "output": "Seit heute Morgen hat der Patient 66 Jahre alt, mit einem akuten stechenden Thoraxschmerz auf dem rechten Seite, das an der Atmung beteiligt ist. Die Symptomatik ist erheblich an der Atmung orientiert. Der SpO2 liegt bei 89 %. Es gibt eine Ruhedyspnoe. Es wurde keine Nikotin eingenommen. Es gibt keine Trauma, keine Fieber, keine Allergien.",
+        "invented_nums": [],
+        "missed_nums": [
+          "40"
+        ]
+      },
+      {
+        "slot": "Befund",
+        "input": "66 J., AZ reduziert, EZ normosom (178 cm, 78 kg). Wach, voll orientiert (GCS 15). RR 164/96 mmHg, HF 108/min, AF 24/min, Temp 36,7 °C, SpO2 89 % RL -> 95 % unter 3 l O2. Pulmo: AG rechts aufgehoben, hypersonorer Klopfschall rechts. Cor rein, tachykard. Abdomen weich, kein Druckschmerz, keine Ödeme.",
+        "output": "66 Jahre, AZ reduziert, EZ normosom (178 cm, 78 kg), Wach, voll orientiert (GCS 15), RR 164/96 mmHg, HF 108/min, AF 24/min, Temp 36,7 °C, SpO2 89% RL → 95% unter 3 L O₂. Pulmo: AG rechts aufgehoben, hypersonorer Klopfschall rechts. Cor rein, tachykard. Abdomen weich, kein Druckschmerz, keine Ödeme.",
+        "invented_nums": [],
+        "missed_nums": []
+      },
+      {
+        "slot": "Verlauf",
+        "input": "Bei Spontanpneumothorax rechts sofortige Anlage einer 14-Ch-Thoraxdrainage in Monaldi-Position, zunächst Wasserschloss, ab Tag 2 Sog -15 cmH2O. Sistieren der Fistel an Tag 5, komplikationslose Entfernung an Tag 7 nach Röntgenkontrolle. Unter Ramipril 5 mg 1-0-0 stabiler Blutdruck.",
+        "output": "Der Verlauf ist:\n\nBei Spontanpneumothorax rechts wurde eine 14-Ch-Thoraxdrainage in Monaldi-Position angefertigt. Der Sog betrug ab Tag 2 Sog -15 cmH₂O. Der Fistel siedern sich an Tag 5, und die Komplikationen wurden nach Röntgenkontrolle abgeschnitten. Unter Ramipril 5 mg 1-0-0 stabiler Blutdruck.",
+        "invented_nums": [],
+        "missed_nums": []
+      },
+      {
+        "slot": "Procedere",
+        "input": "Klinische Verlaufskontrolle und Röntgen-Thorax in 7 Tagen beim Hausarzt. Fadenzug an der Drainageneinstichstelle nach 10 Tagen. Strikte Nikotinkarenz, keine Flugreisen für 6 Wochen. Bei erneuter Dyspnoe sofortige Wiedervorstellung.",
+        "output": "Die Klinische Verlaufskontrolle und Röntgen-Thorax wurden im Hausarzt durchgeführt, wobei eine Fadenzug nach 10 Tagen an der Drainageneinstichstelle erfolgte. Die Patientenstrategie umfasste eine Strikte Nikotinkarenz sowie keine Flugreisen für 6 Wochen. Nach einer erneuten Dyspnoe wurde die Wiedervorstellung sofortig vorgenommen.",
+        "invented_nums": [],
+        "missed_nums": []
+      },
+      {
+        "slot": "Anamnese",
+        "input": "74 J. w, Zuweisung bei progredienter Belastungsdyspnoe NYHA III und Beinödemen bds. seit 2 Wochen. Bekannte HFrEF (EF 35 %), VHF unter Apixaban 5 mg 1-0-1, DM Typ 2. Kein Thoraxschmerz, keine Synkopen, keine bekannten Allergien.",
+        "output": "74 Jahre, vorzeitige Belastungsdyspepsie mit Progredienter Belastungsdiätose, NYHA III, seit 2 Wochen. Bekanntes HFrEF (EF 35%), VHF unter Apixaban 5 mg 1-0-1, DM Typ 2. Keine Thoraxschmerzen, Synkopen, Allergien.",
+        "invented_nums": [],
+        "missed_nums": []
+      },
+      {
+        "slot": "Verlauf",
+        "input": "Rekompensation mittels Furosemid 40 mg i.v. über 3 Tage mit Gewichtsabnahme um 4,2 kg. Labor: Kreatinin 1,35 mg/dl, Kalium 4,1 mmol/l, NT-proBNP rückläufig von 4800 auf 1650 pg/ml. Erweiterung der Herzinsuffizienztherapie um Empagliflozin 10 mg 1-0-0.",
+        "output": "Der Verlauf ist folgend:\n\nFurosemid 40 mg i.v. über 3 Tage mit einer Gewichtsabnahme von 4,2 kg.  \nLabor: Kreatinin 1,35 mg/dl, Kalium 4,1 mmol/l, NT-proBNP rückläufig von 4800 auf 1650 pg/ml.  \nErweiterung der Herzinsuffizienztherapie um Empagliflozin 10 mg 1-0-0.",
+        "invented_nums": [],
+        "missed_nums": []
+      }
+    ]
+  },
+  {
+    "label": "NEU: Med-Arztbrief Qwen3-0.6B DE",
+    "halluc_slots": "2/6",
+    "num_recall_pct": 64.3,
+    "neg_pres_pct": 55.6,
+    "samples": [
+      {
+        "slot": "Anamnese",
+        "input": "66 J. m, seit heute Morgen akut stechender Thoraxschmerz rechts, atemabhängig, Ruhedyspnoe (SpO2 89 % RL). Nikotin 40 py, Stopp vor 2 J. Art. Hypertonie, Hyperurikämie. Kein Trauma, kein Fieber, keine Allergien.",
+        "output": "Die 66-jährige Patientin stellte sich nach einer intensivierten ambulantären Therapie mit antihypertensiven Medikation und raschem Entlassungsmittel zur stationären Einleitung einer kognitiven Rehabilitation vor. Bekannt sind eine chronische Hypertonie sowie eine Hyperurikämie. Noxen: Nikotinanamnese (40 py), keine Allergien bekannt.",
+        "invented_nums": [],
+        "missed_nums": [
+          "89"
+        ]
+      },
+      {
+        "slot": "Befund",
+        "input": "66 J., AZ reduziert, EZ normosom (178 cm, 78 kg). Wach, voll orientiert (GCS 15). RR 164/96 mmHg, HF 108/min, AF 24/min, Temp 36,7 °C, SpO2 89 % RL -> 95 % unter 3 l O2. Pulmo: AG rechts aufgehoben, hypersonorer Klopfschall rechts. Cor rein, tachykard. Abdomen weich, kein Druckschmerz, keine Ödeme.",
+        "output": "66-jähriger Patient in reduziertem AZ, EZ normosom (BMI 24,5 kg/m²). Volumengleichgewicht, keine Ödeme, RR 164/96 mmHg, HF 108/min, Temp 36,7 °C, SpO2 89 % unter 3 l O2. Pulmo: AG rechts aufgehoben, hypersonorer Klopfschall rechts. Cor: rein, tachykard 108/min. Abdomen: weich, keine Druckschmerzen, keine Ödeme.",
+        "invented_nums": [
+          "24,5"
+        ],
+        "missed_nums": [
+          "15",
+          "178",
+          "24",
+          "78",
+          "95"
+        ]
+      },
+      {
+        "slot": "Verlauf",
+        "input": "Bei Spontanpneumothorax rechts sofortige Anlage einer 14-Ch-Thoraxdrainage in Monaldi-Position, zunächst Wasserschloss, ab Tag 2 Sog -15 cmH2O. Sistieren der Fistel an Tag 5, komplikationslose Entfernung an Tag 7 nach Röntgenkontrolle. Unter Ramipril 5 mg 1-0-0 stabiler Blutdruck.",
+        "output": "Nach initialer Therapie erfolgte eine 14-Ch. Thoraxdrainage mit monaldi-Position. Im Anschluss zur Drains-Befriedigung wurde rasche Volumensubstitution von 100 ml Wasser erfolgt. Die Patientin stellte sich als 86-jährige Frau vor mit einem BMI von 29 kg/m² vor. Aufgrund des verlängerten Sistern in der Thoraxwand sowie des komplizierten Entzündungsprozesses wurde die 14-Ch.-Thoraxdrainage erfolgreich beendet. Nach dem Einleitung einer antihypertensiven Therapie unter Ramipril 5 mg 1-0-0 erfolgte die stabilisation der Blutdruckeinstellung.",
+        "invented_nums": [
+          "100",
+          "29",
+          "86"
+        ],
+        "missed_nums": [
+          "15"
+        ]
+      },
+      {
+        "slot": "Procedere",
+        "input": "Klinische Verlaufskontrolle und Röntgen-Thorax in 7 Tagen beim Hausarzt. Fadenzug an der Drainageneinstichstelle nach 10 Tagen. Strikte Nikotinkarenz, keine Flugreisen für 6 Wochen. Bei erneuter Dyspnoe sofortige Wiedervorstellung.",
+        "output": "Wir bitten um eine rasche Wiedervorstellung zur weiteren Therapieoptimierung sowie zum Fortführung der strukturellen Therapie. Keine Flugreisen in 6 Wochen.",
+        "invented_nums": [],
+        "missed_nums": [
+          "10"
+        ]
+      },
+      {
+        "slot": "Anamnese",
+        "input": "74 J. w, Zuweisung bei progredienter Belastungsdyspnoe NYHA III und Beinödemen bds. seit 2 Wochen. Bekannte HFrEF (EF 35 %), VHF unter Apixaban 5 mg 1-0-1, DM Typ 2. Kein Thoraxschmerz, keine Synkopen, keine bekannten Allergien.",
+        "output": "Die 74-jährige Patientin wurde durch den niedergelassenen Chirurg nach erfolgloser Therapieintervention (Kardiologe-Kontrolle) zur stationären Einleitung einer ambulantierten Intensivstation eingewiesen. Die Patientin stellte sich mit progredienter Belastungsdyspnoe (NYHA III), typischerlymphenämie sowie beinödemen vor. Bekannt sind eine HFrEF-Therapie (EF 35%), eine Vhf unter Apixaban 5 mg 1-0-1 sowie eine Diabetes mellitus Typ 2. Noxen: Keine bekannten Allergien.",
+        "invented_nums": [],
+        "missed_nums": []
+      },
+      {
+        "slot": "Verlauf",
+        "input": "Rekompensation mittels Furosemid 40 mg i.v. über 3 Tage mit Gewichtsabnahme um 4,2 kg. Labor: Kreatinin 1,35 mg/dl, Kalium 4,1 mmol/l, NT-proBNP rückläufig von 4800 auf 1650 pg/ml. Erweiterung der Herzinsuffizienztherapie um Empagliflozin 10 mg 1-0-0.",
+        "output": "Nach erfolgloser Rekompensation mittels Furosemid 40 mg i.v. über 3 Tage mit einer Gewichtsabnahme von 4,2 kg. Im Vergleich zur Vorversion blieben die Nierenwerte stabil (Kreatinin 1,35 mg/dl), Kalium 4,1 mmol/l sowie die NT-proBNP rückläufig von 4800 pg/ml auf 1650 pg/ml. Die Therapie wurde anstrengend fortgeführt, wobei die Entfaltung der Hypertonie unter Einwirkung des Antihypertensiva-Therapiestages stabil war.",
+        "invented_nums": [],
+        "missed_nums": [
+          "1-0-0",
+          "10"
+        ]
+      }
+    ]
+  },
+  {
+    "label": "BASIS: LFM2-350M",
+    "halluc_slots": "0/6",
+    "num_recall_pct": 92.9,
+    "neg_pres_pct": 55.6,
+    "samples": [
+      {
+        "slot": "Anamnese",
+        "input": "66 J. m, seit heute Morgen akut stechender Thoraxschmerz rechts, atemabhängig, Ruhedyspnoe (SpO2 89 % RL). Nikotin 40 py, Stopp vor 2 J. Art. Hypertonie, Hyperurikämie. Kein Trauma, kein Fieber, keine Allergien.",
+        "output": "**Körperliche Beschwerden:**\n    * Akuter Thoraxschmerz rechts, atemabhängig, Ruhedyspnoe (SpO2 89% RH)\n    * Nikotin 40 mg, Stopp vor 2 J.A.\n    * Hypertonie\n    * Hyperurikämie\n* **Vitalzeichen:**\n    * Temperatur nicht angegeben\n* **Medikamentöse Einstellungen:**\n    * Nikotin 40 mg\n* **Unmittelbare Vorgänge:**\n    * Akute Atemwegserkrankung mit Schmerzen, Ruhespnoe und Hypoxie\n* **Allgemeine Gesundheitszustand:**\n    * Keine Traumata, Fieber, Allergien\n\n**Bitte beachte:** Diese Anamnese basiert auf den Angaben des Patienten und ist für eine definitive Diagnose unerläss",
+        "invented_nums": [],
+        "missed_nums": [
+          "66"
+        ]
+      },
+      {
+        "slot": "Befund",
+        "input": "66 J., AZ reduziert, EZ normosom (178 cm, 78 kg). Wach, voll orientiert (GCS 15). RR 164/96 mmHg, HF 108/min, AF 24/min, Temp 36,7 °C, SpO2 89 % RL -> 95 % unter 3 l O2. Pulmo: AG rechts aufgehoben, hypersonorer Klopfschall rechts. Cor rein, tachykard. Abdomen weich, kein Druckschmerz, keine Ödeme.",
+        "output": "66 J., AZ reduziert, normal (178 cm, 78 kg), voll orientiert (GCS 15), RR 164/96 mmHg, HF 108/min, AF 24/min, Temp 36,7 °C, SpO2 89% < 3 l O2. Pulm: AG rechts aufgehoben, hypersonischer Klopfschall rechts. Korrekture: Cor korrekter aufgehoben. Tachykard. Abdomens weich, Druckschmerzen nicht, Ödem nicht.",
+        "invented_nums": [],
+        "missed_nums": [
+          "95"
+        ]
+      },
+      {
+        "slot": "Verlauf",
+        "input": "Bei Spontanpneumothorax rechts sofortige Anlage einer 14-Ch-Thoraxdrainage in Monaldi-Position, zunächst Wasserschloss, ab Tag 2 Sog -15 cmH2O. Sistieren der Fistel an Tag 5, komplikationslose Entfernung an Tag 7 nach Röntgenkontrolle. Unter Ramipril 5 mg 1-0-0 stabiler Blutdruck.",
+        "output": "1. **Spontanpneumothorax:** Sofortige Drainage mit 14-Ch-Thoraxdrainage in Monaldi-Position, Wasserschloss, ab Tag 2. Sog -15 cmH2O.\n\n2. **Fistelabschluss:** Ab Tag 5, Systemierung der Fistel, komplikationsfreie Entfernung am Tag 7 nach Röntgenkontrolle.\n\n3. **Stabilisierung:** Ramipril 5 mg 1-0-0 zur Stabilisierung des Blutdrucks.",
+        "invented_nums": [],
+        "missed_nums": []
+      },
+      {
+        "slot": "Procedere",
+        "input": "Klinische Verlaufskontrolle und Röntgen-Thorax in 7 Tagen beim Hausarzt. Fadenzug an der Drainageneinstichstelle nach 10 Tagen. Strikte Nikotinkarenz, keine Flugreisen für 6 Wochen. Bei erneuter Dyspnoe sofortige Wiedervorstellung.",
+        "output": "Prozedere:\n\n1. **Klinischer Verlaufskontrolle und Röntgen-Thorax** - 7 Tage nach Hausarztbesuch.\n2. **Fadenzug an der Drainageneinstichstelle** - Nach 10 Tagen.\n3. **Strikte Nikotinkarenz** - Keine Flugreisen für 6 Wochen.\n4. **Erneute Dyspnoe** - Sofortige Wiedervorstellung.",
+        "invented_nums": [],
+        "missed_nums": []
+      },
+      {
+        "slot": "Anamnese",
+        "input": "74 J. w, Zuweisung bei progredienter Belastungsdyspnoe NYHA III und Beinödemen bds. seit 2 Wochen. Bekannte HFrEF (EF 35 %), VHF unter Apixaban 5 mg 1-0-1, DM Typ 2. Kein Thoraxschmerz, keine Synkopen, keine bekannten Allergien.",
+        "output": "74 J. mit Progression der belastenden Dyspnoe NYHA III und Beinödemen bds. seit 2 Wochen. Bekanntes HF-Physiotyp EF 35%. Unter Apixaban 5 mg 1-0-1. DM Typ 2. Keine Thoraxbeschwerden, keine Synkope, keine bekannte Allergie.",
+        "invented_nums": [],
+        "missed_nums": []
+      },
+      {
+        "slot": "Verlauf",
+        "input": "Rekompensation mittels Furosemid 40 mg i.v. über 3 Tage mit Gewichtsabnahme um 4,2 kg. Labor: Kreatinin 1,35 mg/dl, Kalium 4,1 mmol/l, NT-proBNP rückläufig von 4800 auf 1650 pg/ml. Erweiterung der Herzinsuffizienztherapie um Empagliflozin 10 mg 1-0-0.",
+        "output": "Rekompensation: 40 mg Furosemid IV in 3 Tagen zur Gewichtsabnahme um 4,2 kg erzielt. Labor: Kreatinin 1,35 mg/dl, Kalium 4,1 mmol/l, NT-proBNP Rückgang von 4800 auf 1650 pg/ml. Erweiterung der Herzinsuffizienztherapie: Empagliflozin 10 mg IV für 1-0-0.",
+        "invented_nums": [],
+        "missed_nums": []
+      }
+    ]
+  },
+  {
+    "label": "NEU: Med-Arztbrief LFM2-350M DE",
+    "halluc_slots": "1/6",
+    "num_recall_pct": 21.4,
+    "neg_pres_pct": 44.4,
+    "samples": [
+      {
+        "slot": "Anamnese",
+        "input": "66 J. m, seit heute Morgen akut stechender Thoraxschmerz rechts, atemabhängig, Ruhedyspnoe (SpO2 89 % RL). Nikotin 40 py, Stopp vor 2 J. Art. Hypertonie, Hyperurikämie. Kein Trauma, kein Fieber, keine Allergien.",
+        "output": "Die 66-jährige Patientin stellte sich zur dringlichen Diagnostik und Therapieeinleitung bei akuter, rechtsseitiger Thoraxschmerzbeschwerden sowie respiratorischer Insuffizienz vor. Bekannt sind eine Hypertonie sowie eine Hyperurikämie. Keine bekannten Allergien.",
+        "invented_nums": [],
+        "missed_nums": [
+          "40",
+          "89"
+        ]
+      },
+      {
+        "slot": "Befund",
+        "input": "66 J., AZ reduziert, EZ normosom (178 cm, 78 kg). Wach, voll orientiert (GCS 15). RR 164/96 mmHg, HF 108/min, AF 24/min, Temp 36,7 °C, SpO2 89 % RL -> 95 % unter 3 l O2. Pulmo: AG rechts aufgehoben, hypersonorer Klopfschall rechts. Cor rein, tachykard. Abdomen weich, kein Druckschmerz, keine Ödeme.",
+        "output": "66-jährige Patientin in reduziertem Allgemeinzustand, normofrequentem Atmen (GCS 15), leicht erhöhter RR und HF. Vitalparameter stabil. Pulmo: Einwandfrei, keine Rasselgeräusche. Cor: rein, rhythmisch, keine Vitien. Abdomen: weich, kein Druckschmerz, keine Ödeme.",
+        "invented_nums": [],
+        "missed_nums": [
+          "108",
+          "164/96",
+          "178",
+          "24",
+          "36,7",
+          "78",
+          "89",
+          "95"
+        ]
+      },
+      {
+        "slot": "Verlauf",
+        "input": "Bei Spontanpneumothorax rechts sofortige Anlage einer 14-Ch-Thoraxdrainage in Monaldi-Position, zunächst Wasserschloss, ab Tag 2 Sog -15 cmH2O. Sistieren der Fistel an Tag 5, komplikationslose Entfernung an Tag 7 nach Röntgenkontrolle. Unter Ramipril 5 mg 1-0-0 stabiler Blutdruck.",
+        "output": "Stationäre Aufnahme zur Thoraxdrainage. Im Verlauf Entwicklung eines Spontanpneumothorax rechts, erfolgreich mit 14-Ch-Thoraxdrainage unter stationärer Einleitung. Nach 3 Tagen passagerem Abfall des Fiebers auf 4,8 °C, rasche klinische Rekompensation.",
+        "invented_nums": [
+          "4,8"
+        ],
+        "missed_nums": [
+          "1-0-0",
+          "15"
+        ]
+      },
+      {
+        "slot": "Procedere",
+        "input": "Klinische Verlaufskontrolle und Röntgen-Thorax in 7 Tagen beim Hausarzt. Fadenzug an der Drainageneinstichstelle nach 10 Tagen. Strikte Nikotinkarenz, keine Flugreisen für 6 Wochen. Bei erneuter Dyspnoe sofortige Wiedervorstellung.",
+        "output": "Hausärztliche Kontrolle von Harnsäure und CRP in 7 Tagen. Fortführung der inhalativen Therapie. Bei Verschlechterung der Dyspnoe sofortige Wiedervorstellung.",
+        "invented_nums": [],
+        "missed_nums": [
+          "10"
+        ]
+      },
+      {
+        "slot": "Anamnese",
+        "input": "74 J. w, Zuweisung bei progredienter Belastungsdyspnoe NYHA III und Beinödemen bds. seit 2 Wochen. Bekannte HFrEF (EF 35 %), VHF unter Apixaban 5 mg 1-0-1, DM Typ 2. Kein Thoraxschmerz, keine Synkopen, keine bekannten Allergien.",
+        "output": "Die 74-jährige Patientin wurde zur weiteren Einstellung nach initialer Stabilisierung bei progredienter Dyspnoe und Beinödemen eingewiesen. Bekannt sind eine arterielle Hypertonie sowie eine Diabetes mellitus Typ 2. Keine bekannten Allergien.",
+        "invented_nums": [],
+        "missed_nums": [
+          "1-0-1",
+          "35"
+        ]
+      },
+      {
+        "slot": "Verlauf",
+        "input": "Rekompensation mittels Furosemid 40 mg i.v. über 3 Tage mit Gewichtsabnahme um 4,2 kg. Labor: Kreatinin 1,35 mg/dl, Kalium 4,1 mmol/l, NT-proBNP rückläufig von 4800 auf 1650 pg/ml. Erweiterung der Herzinsuffizienztherapie um Empagliflozin 10 mg 1-0-0.",
+        "output": "Die stationäre Aufnahme erfolgte zur leitliniengerechten Therapieoptimierung des Diabetes mellitus Typ 2. Nach initialer Volumengabe und Flüssigkeitssubstitution entwickelte sich eine rasche Gewichtsabnahme von 4,2 kg in 3 Tagen unter antihypertensiver Einstellung. Die Elektrolytstabilisierung wurde durch die Einleitung einer orale Antidiabetika-Medikation erfolgreich erreicht.",
+        "invented_nums": [],
+        "missed_nums": [
+          "1,35",
+          "1-0-0",
+          "10",
+          "1650",
+          "4,1",
+          "40",
+          "4800"
+        ]
+      }
+    ]
+  }
+]

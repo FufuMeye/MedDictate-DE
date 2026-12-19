@@ -1,0 +1,86 @@
+[
+  {
+    "label": "BASIS: Qwen3-0.6B",
+    "gold": {
+      "halluc_slot_pct": 9.1,
+      "num_recall_pct": 44.1,
+      "neg_pres_pct": 59.6,
+      "side_flips": 0,
+      "organ_hallucs": 0,
+      "style_f1_pct": 31.7,
+      "tok_per_sec_gpu": 22.5
+    },
+    "stress": {
+      "halluc_slot_pct": 0.0,
+      "num_recall_pct": 63.6,
+      "neg_pres_pct": 76.9,
+      "side_flips": 0,
+      "organ_hallucs": 0,
+      "style_f1_pct": null,
+      "tok_per_sec_gpu": 22.5
+    }
+  },
+  {
+    "label": "BASIS: LFM2.5-1.2B-Instruct",
+    "gold": {
+      "halluc_slot_pct": 3.0,
+      "num_recall_pct": 55.9,
+      "neg_pres_pct": 61.5,
+      "side_flips": 0,
+      "organ_hallucs": 0,
+      "style_f1_pct": 33.4,
+      "tok_per_sec_gpu": 46.6
+    },
+    "stress": {
+      "halluc_slot_pct": 20.0,
+      "num_recall_pct": 75.0,
+      "neg_pres_pct": 46.2,
+      "side_flips": 0,
+      "organ_hallucs": 0,
+      "style_f1_pct": null,
+      "tok_per_sec_gpu": 47.1
+    }
+  },
+  {
+    "label": "NEU v2: Med-Arztbrief Qwen3-0.6B DE",
+    "gold": {
+      "halluc_slot_pct": 12.1,
+      "num_recall_pct": 86.3,
+      "neg_pres_pct": 75.0,
+      "side_flips": 0,
+      "organ_hallucs": 0,
+      "style_f1_pct": 49.3,
+      "tok_per_sec_gpu": 22.5
+    },
+    "stress": {
+      "halluc_slot_pct": 0.0,
+      "num_recall_pct": 93.2,
+      "neg_pres_pct": 100.0,
+      "side_flips": 0,
+      "organ_hallucs": 0,
+      "style_f1_pct": null,
+      "tok_per_sec_gpu": 22.7
+    }
+  },
+  {
+    "label": "NEU v2: Med-Arztbrief LFM2.5-1.2B DE",
+    "gold": {
+      "halluc_slot_pct": 12.1,
+      "num_recall_pct": 84.5,
+      "neg_pres_pct": 55.8,
+      "side_flips": 0,
+      "organ_hallucs": 0,
+      "style_f1_pct": 49.4,
+      "tok_per_sec_gpu": 45.7
+    },
+    "stress": {
+      "halluc_slot_pct": 0.0,
+      "num_recall_pct": 95.5,
+      "neg_pres_pct": 69.2,
+      "side_flips": 0,
+      "organ_hallucs": 0,
+      "style_f1_pct": null,
+      "tok_per_sec_gpu": 46.5
+    }
+  }
+]
